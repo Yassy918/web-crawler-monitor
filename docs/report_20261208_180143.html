@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>サイト変更レポート 2026年12月08日 18:01:43(JST)</title>
+<script>
+/* 描画前に配色を決める: 保存した選択 > 端末の設定 */
+(function () {
+  var KEY = 'wcm-theme';
+  var root = document.documentElement;
+  var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
+  function saved() {
+    var v = null;
+    try { v = localStorage.getItem(KEY); } catch (e) {}
+    return v === 'light' || v === 'dark' ? v : null;
+  }
+  function system() { return mq && mq.matches ? 'light' : 'dark'; }
+  root.setAttribute('data-theme', saved() || system());
+  /* 一度も選んでいない間は、端末の設定変更に追従する */
+  function follow() { if (!saved()) root.setAttribute('data-theme', system()); }
+  if (mq) {
+    if (mq.addEventListener) mq.addEventListener('change', follow);
+    else if (mq.addListener) mq.addListener(follow);
+  }
+  window.wcmSetTheme = function (t) {
+    if (t !== 'light' && t !== 'dark') return;
+    root.setAttribute('data-theme', t);
+    try { localStorage.setItem(KEY, t); } catch (e) {}
+  };
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root, :root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0E1218; --nav: #0A0E13; --nav-line: #232C37;
+  --surface: #151B23; --sunken: #11161D; --meta: #1B232D;
+  --border: #2A3441; --line: #232C37;
+  --ink: #E8EEF5; --ink2: #B5C2D1; --muted: #9AA8B8; --icon: #7B8A9C;
+  --accent: #5BC0FF; --on-accent: #08121C; --seg-on: #1B2A3B;
+  --chip-on: #10283D; --chip-on-ink: #E3F2FF; --chip-off-line: #3A4756; --chip-box: #7B8A9C;
+  --ch-bg: #3A2A07; --ch-ink: #FFC657;
+  --nw-bg: #0F2A4A; --nw-ink: #8CC4FF;
+  --e404-bg: #3A2410; --e404-ink: #FFB27A;
+  --err-bg: #4A1717; --err-ink: #FFA3A3;
+  --ok-bg: #10301F; --ok-ink: #7FDCA0;
+  --unk-bg: #263040; --unk-ink: #B5C2D1;
+  --add-bg: #10321F; --add-ink: #C8F6D8; --add-sign: #5FD68A;
+  --del-bg: #3A161B; --del-ink: #FFC9CF; --del-sign: #FF8A96;
+  --ctx: #D5DEE8; --url: #C3CFDC;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #F3F5F8; --nav: #FFFFFF; --nav-line: #DDE3EA;
+  --surface: #FFFFFF; --sunken: #FBFCFD; --meta: #EEF2F7;
+  --border: #DDE3EA; --line: #E7EBF0;
+  --ink: #121C27; --ink2: #3F4C5A; --muted: #4F5E6E; --icon: #6B7B8C;
+  --accent: #1D4ED8; --on-accent: #FFFFFF; --seg-on: #E6EDFD;
+  --chip-on: #E6EDFD; --chip-on-ink: #14308C; --chip-off-line: #C5CEDA; --chip-box: #8696A8;
+  --ch-bg: #FFF0D1; --ch-ink: #7A4300;
+  --nw-bg: #E0ECFF; --nw-ink: #123E8F;
+  --e404-bg: #FFEDD5; --e404-ink: #9A3412;
+  --err-bg: #FDE3E3; --err-ink: #8A1C1C;
+  --ok-bg: #E4F3EA; --ok-ink: #14532D;
+  --unk-bg: #E9EDF2; --unk-ink: #3F4C5A;
+  --add-bg: #D9F2E0; --add-ink: #0F3D22; --add-sign: #14532D;
+  --del-bg: #FBE0E0; --del-ink: #7A1B1B; --del-sign: #A12020;
+  --ctx: #1F2B38; --url: #1F2B38;
+}
+/* JavaScript が使えない場合のみ、端末の設定に合わせる */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    color-scheme: light;
+    --bg: #F3F5F8; --nav: #FFFFFF; --nav-line: #DDE3EA;
+    --surface: #FFFFFF; --sunken: #FBFCFD; --meta: #EEF2F7;
+    --border: #DDE3EA; --line: #E7EBF0;
+    --ink: #121C27; --ink2: #3F4C5A; --muted: #4F5E6E; --icon: #6B7B8C;
+    --accent: #1D4ED8; --on-accent: #FFFFFF; --seg-on: #E6EDFD;
+    --chip-on: #E6EDFD; --chip-on-ink: #14308C; --chip-off-line: #C5CEDA; --chip-box: #8696A8;
+    --ch-bg: #FFF0D1; --ch-ink: #7A4300;
+    --nw-bg: #E0ECFF; --nw-ink: #123E8F;
+    --e404-bg: #FFEDD5; --e404-ink: #9A3412;
+    --err-bg: #FDE3E3; --err-ink: #8A1C1C;
+    --ok-bg: #E4F3EA; --ok-ink: #14532D;
+    --unk-bg: #E9EDF2; --unk-ink: #3F4C5A;
+    --add-bg: #D9F2E0; --add-ink: #0F3D22; --add-sign: #14532D;
+    --del-bg: #FBE0E0; --del-ink: #7A1B1B; --del-sign: #A12020;
+    --ctx: #1F2B38; --url: #1F2B38;
+  }
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: "IBM Plex Sans JP", "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", Meiryo, system-ui, sans-serif;
+  font-size: 15px; line-height: 1.6;
+  --mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, "BIZ UDGothic", "MS Gothic", monospace;
+}
+a { color: inherit; text-decoration: none; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.nav { background: var(--nav); border-bottom: 1px solid var(--nav-line); }
+.nav-inner {
+  max-width: 1040px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 32px); min-height: 60px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 16px;
+}
+.brand { display: flex; align-items: center; gap: 10px; min-height: 60px; }
+.logo {
+  width: 30px; height: 30px; border-radius: 8px; background: var(--accent); color: var(--on-accent);
+  display: flex; align-items: center; justify-content: center;
+}
+.brand-name { font-size: 16px; font-weight: 700; }
+.brand-sub { font-size: 13px; color: var(--muted); }
+.seg { display: inline-flex; gap: 2px; padding: 2px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+.seg button {
+  display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px;
+  border: 1.5px solid transparent; border-radius: 8px; background: transparent; color: var(--muted); cursor: pointer;
+}
+.seg button[aria-pressed="true"] { background: var(--seg-on); color: var(--ink); border-color: var(--accent); }
+
+.wrap {
+  max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px;
+  padding: clamp(12px, 4vw, 40px) clamp(16px, 4vw, 32px) 64px;
+}
+h1 { margin: 0; font-size: clamp(22px, 5vw, 26px); line-height: 1.3; font-weight: 700; }
+h2 { margin: 0; font-size: 18px; line-height: 1.3; font-weight: 700; }
+.sub { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
+
+.badge {
+  display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px;
+  border-radius: 6px; font-size: 13px; font-weight: 700; white-space: nowrap;
+}
+.b-changed  { background: var(--ch-bg);   color: var(--ch-ink); }
+.b-new      { background: var(--nw-bg);   color: var(--nw-ink); }
+.b-error404 { background: var(--e404-bg); color: var(--e404-ink); }
+.b-error    { background: var(--err-bg);  color: var(--err-ink); }
+.b-ok       { background: var(--ok-bg);   color: var(--ok-ink); }
+.b-unknown  { background: var(--unk-bg);  color: var(--unk-ink); }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+.back { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; min-height: 44px; color: var(--accent); font-size: 14px; font-weight: 700; }
+.stack { display: flex; flex-direction: column; gap: 12px; }
+.meta { padding: 14px 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 14px 24px; }
+.k { font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: 0.08em; }
+.v { margin-top: 2px; font-family: var(--mono); font-size: 14px; overflow-wrap: anywhere; }
+.v a { color: var(--accent); text-decoration: underline; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 12px; }
+.stat { padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.num { font-family: var(--mono); font-size: 28px; line-height: 1.1; font-weight: 500; }
+.num small { margin-left: 4px; font-family: inherit; font-size: 13px; color: var(--muted); }
+.page { overflow: hidden; }
+.page-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 12px 16px; }
+.page-url { flex: 1 1 240px; min-width: 0; margin: 0; font-family: var(--mono); font-size: 14px; line-height: 1.5; font-weight: 500; overflow-wrap: anywhere; }
+.page-url a:hover { text-decoration: underline; }
+.page-stats { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+.page-stats .p { color: var(--add-sign); font-weight: 700; }
+.page-stats .m { color: var(--del-sign); font-weight: 700; }
+.note { padding: 12px 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+.diff { border-top: 1px solid var(--line); background: var(--sunken); overflow-x: auto; }
+.diff-in { min-width: max-content; padding: 8px 0; font-family: var(--mono); font-size: 13px; line-height: 1.8; }
+.dl { padding: 0 20px 0 16px; white-space: pre; border-left: 3px solid transparent; color: var(--ctx); }
+.dl-info { background: var(--meta); color: var(--muted); }
+.dl-add { background: var(--add-bg); color: var(--add-ink); border-left-color: var(--add-sign); font-weight: 500; }
+.dl-del { background: var(--del-bg); color: var(--del-ink); border-left-color: var(--del-sign); font-weight: 500; }
+.fold { overflow: hidden; }
+.fold summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 0 16px; cursor: pointer; }
+.fold summary::-webkit-details-marker { display: none; }
+.fold-title { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.fold-note { font-size: 14px; color: var(--ink2); }
+.chev { flex: 0 0 auto; color: var(--icon); transition: transform 0.15s; }
+.fold[open] .chev { transform: rotate(180deg); }
+.urls { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+.urls > * { padding: 12px 16px; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 13px; color: var(--url); overflow-wrap: anywhere; }
+.urls a:hover { text-decoration: underline; }
+
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="メイン">
+  <div class="nav-inner">
+    <div class="brand">
+      <span class="logo"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
+      <span class="brand-name">WebCrawler</span>
+      <span class="brand-sub">Monitor</span>
+    </div>
+    <div class="seg" role="group" aria-label="配色の切り替え">
+      <button type="button" data-set-theme="dark" aria-label="ダーク配色" aria-pressed="false">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      </button>
+      <button type="button" data-set-theme="light" aria-label="ライト配色" aria-pressed="false">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+<main class="wrap">
+
+<div>
+  <a class="back" href="index.html">
+    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg>
+    レポート一覧に戻る
+  </a>
+  <h1>サイト変更レポート</h1>
+</div>
+
+<section class="card meta" aria-label="実行情報">
+  <div>
+    <div class="k">生成日時</div>
+    <div class="v">2026年12月08日 18:01:43(JST)</div>
+  </div>
+  <div>
+    <div class="k">起点URL</div>
+    <div class="v"><a href="https://harada-sake.jp/j%20wine.html">https://harada-sake.jp/j%20wine.html</a></div>
+  </div>
+</section>
+
+<section class="stats" aria-label="結果の集計">
+  <div class="card stat"><span class="badge b-changed"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>変更</span><span class="num">3<small>件</small></span></div>
+  
+  
+  
+  <div class="card stat"><span class="badge b-ok"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>変更なし</span><span class="num">169<small>件</small></span></div>
+</section>
+
+
+<section class="stack">
+  <h2>変更・新規ページ</h2>
+  
+  <article class="card page">
+    <div class="page-head">
+      <span class="badge b-changed"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>変更</span>
+      <h3 class="page-url"><a href="https://harada-sake.jp/lan seqqua.html" target="_blank" rel="noopener">https://harada-sake.jp/lan seqqua.html</a></h3>
+      
+      <span class="page-stats"><span class="p">+15</span> / <span class="m">−12</span> 行</span>
+      
+    </div>
+    
+    <div class="diff" tabindex="0" role="region" aria-label="差分">
+      <div class="diff-in">
+        <div class="dl dl-info">---</div>
+        <div class="dl dl-info">+++</div>
+        <div class="dl dl-info">@@ -6,6 +6,21 @@</div>
+        <div class="dl dl-ctx"> プライバシー・ポリシー</div>
+        <div class="dl dl-ctx"> イベント</div>
+        <div class="dl dl-ctx"> ラン・セッカ　　　　北海道余市郡余市町登</div>
+        <div class="dl dl-add">+蛙鳴千草　2025（白）アメイセンソウ</div>
+        <div class="dl dl-add">+ワイン名は4文字熟語「蛙鳴蝉噪」の後半2文字を置き換えた、四季折々を表す造語。</div>
+        <div class="dl dl-add">+ブドウは10月の終盤から11月頭。遅めの収穫をして、ぶどうも夏バテ気味で糖度はそれほど高くなく、酸は低め。</div>
+        <div class="dl dl-add">+貴腐は多少あり、少しアルコールが高めです。</div>
+        <div class="dl dl-add">+選果は畑で行いました。pH は高めではあったものの味わいとしての酸は残ってくれた印象です。</div>
+        <div class="dl dl-add">+ワインは、おとなしめの立ち上がりからパイナップル、熟した洋梨、黄桃、白い花、ルバーブとともにフレッシュさのあるハーブ。</div>
+        <div class="dl dl-add">+酸は丸く穏やかで、後半に少しの苦みがあり、中盤の膨らみが少し弱い印象です。</div>
+        <div class="dl dl-add">+果実感が出やすい高めの温度がよいと思います。</div>
+        <div class="dl dl-add">+熟成させるともう少し胴体の太さが出てくるかもしれませんが、現時点でもフレッシュな野菜をメインとした料理、酸味のあるサッパリとした味付けの鶏肉料理が良さそうです。</div>
+        <div class="dl dl-add">+ぶどう：ケルナー9割弱、ピノグリ1割強、セミヨン少し</div>
+        <div class="dl dl-add">+ぶどう産地：北海道余市町登町（購入ブドウ）</div>
+        <div class="dl dl-add">+アルコール：13％</div>
+        <div class="dl dl-add">+生産本数：約2200本</div>
+        <div class="dl dl-add">+750ml　3630円</div>
+        <div class="dl dl-add">+11日から販売、お1人様1本でお願いします</div>
+        <div class="dl dl-ctx"> 早花咲月 Rose　2025（ロゼ微泡）サハナサツキ・ロゼ</div>
+        <div class="dl dl-ctx"> ワイン名「早花咲月」は太陰暦の3月を表す言葉です。</div>
+        <div class="dl dl-ctx"> 2025年も暑い年、ということでキャンベル・アーリーは晩腐病で大被害。ナイアガラも手間がかかりましたが、収量はまずまず。</div>
+        <div class="dl dl-info">@@ -81,18 +96,6 @@</div>
+        <div class="dl dl-ctx"> 生産本数：約600本</div>
+        <div class="dl dl-ctx"> 750ML　3520円</div>
+        <div class="dl dl-ctx"> （完売しました）</div>
+        <div class="dl dl-del">-蛙鳴千草　2024（白）アメイセンソウ</div>
+        <div class="dl dl-del">-ワイン名は4文字熟語「蛙鳴蝉噪」の後半2文字を置き換えた、四季折々を表す造語。</div>
+        <div class="dl dl-del">-ブドウは10月の中盤から終盤に入荷。タンクの中で静置した状態で（つまりほとんど潰さず醸さずで）11月の序盤にプレス。</div>
+        <div class="dl dl-del">-ステンレスタンク、ステンレスバレルにて1年間熟成の後にブレンドして瓶詰め。亜硫酸はMLF終了時および瓶詰め前に入れています。</div>
+        <div class="dl dl-del">-厚みのあるケルナーの花の香り、蜜っぽい香り。プレスまでの時間が長かったためか、青い葉っぱ的なニュアンスも少しあります。</div>
+        <div class="dl dl-del">-尖った酸の主張がありますが、全体的にはゆるやかな輪郭。セミヨン由来のスポーツドリンクのようなニュアンスが伸びていきます。</div>
+        <div class="dl dl-del">-ぶどう：ケルナー72％、セミヨン24％、ゲヴュルツとソーヴィニヨンブランが少し</div>
+        <div class="dl dl-del">-ぶどう産地：北海道余市町登町</div>
+        <div class="dl dl-del">-アルコール：12％</div>
+        <div class="dl dl-del">-生産本数：約1500本</div>
+        <div class="dl dl-del">-750ml　3300円</div>
+        <div class="dl dl-del">-（完売しました）</div>
+        <div class="dl dl-ctx"> 雀色時（すずめいろどき）2024（赤）</div>
+        <div class="dl dl-ctx"> 名前の由来は「夕方」を意味する古い言葉より。</div>
+        <div class="dl dl-ctx"> 2022年は貴腐付きのメルローでしたが2024のメルローは貴腐なしの100%健全。本来は良いことですが、それだと面白くないかなあと思ったり、2022の再現を狙って5樽のうち1樽だけ貴腐のケルナーをメルローに混ぜてみました。</div>
+      </div>
+    </div>
+    
+  </article>
+  
+  <article class="card page">
+    <div class="page-head">
+      <span class="badge b-changed"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>変更</span>
+      <h3 class="page-url"><a href="https://harada-sake.jp/index.html" target="_blank" rel="noopener">https://harada-sake.jp/index.html</a></h3>
+      
+      <span class="page-stats"><span class="p">+45</span> / <span class="m">−6</span> 行</span>
+      
+    </div>
+    
+    <div class="diff" tabindex="0" role="region" aria-label="差分">
+      <div class="diff-in">
+        <div class="dl dl-info">---</div>
+        <div class="dl dl-info">+++</div>
+        <div class="dl dl-info">@@ -22,6 +22,12 @@</div>
+        <div class="dl dl-ctx"> いちだんとにぎやかになっています。</div>
+        <div class="dl dl-ctx"> 毎月の試飲会には、猫店長のちょこと、ホク改め虎吉が接待に出向きますので楽しみにしてくださいね！</div>
+        <div class="dl dl-ctx"> お知らせ</div>
+        <div class="dl dl-add">+2026.12/8</div>
+        <div class="dl dl-add">+おしらせ</div>
+        <div class="dl dl-add">+北海道余市町の生産者　ラン・セッカさんのページを更新しました。</div>
+        <div class="dl dl-add">+2026.12/7</div>
+        <div class="dl dl-add">+入荷</div>
+        <div class="dl dl-add">+長野県小諸市のワイナリー　テールドシエルさんからワインが入荷、ページを更新しました。</div>
+        <div class="dl dl-ctx"> 2026.12/3</div>
+        <div class="dl dl-ctx"> 入荷</div>
+        <div class="dl dl-ctx"> 北海道三笠市の生産者　タキザワワイナリーさんからワインが入荷、ページを更新しました。</div>
+        <div class="dl dl-info">@@ -50,12 +56,6 @@</div>
+        <div class="dl dl-ctx"> 2026.11/22</div>
+        <div class="dl dl-ctx"> おしらせ</div>
+        <div class="dl dl-ctx"> 年末お楽しみワインセットを販売します。</div>
+        <div class="dl dl-del">-2026.11/22</div>
+        <div class="dl dl-del">-おしらせ</div>
+        <div class="dl dl-del">-長野県　小諸市の生産者　テールドシエルさんのレザンシリーズを販売します。</div>
+        <div class="dl dl-del">-2026.11/19</div>
+        <div class="dl dl-del">-入荷</div>
+        <div class="dl dl-del">-北海道　仁木町の生産者　ドメーヌ・ブレスさんからワインが入荷、ページを更新しました。</div>
+        <div class="dl dl-ctx"> 営業日・イベントカレンダー</div>
+        <div class="dl dl-ctx"> 2026年11月</div>
+        <div class="dl dl-ctx"> 日</div>
+        <div class="dl dl-info">@@ -134,6 +134,45 @@</div>
+        <div class="dl dl-ctx"> 29</div>
+        <div class="dl dl-ctx"> 30</div>
+        <div class="dl dl-ctx"> 31</div>
+        <div class="dl dl-add">+2027年1月</div>
+        <div class="dl dl-add">+日</div>
+        <div class="dl dl-add">+月</div>
+        <div class="dl dl-add">+火</div>
+        <div class="dl dl-add">+水</div>
+        <div class="dl dl-add">+木</div>
+        <div class="dl dl-add">+金</div>
+        <div class="dl dl-add">+土</div>
+        <div class="dl dl-add">+1</div>
+        <div class="dl dl-add">+2</div>
+        <div class="dl dl-add">+3</div>
+        <div class="dl dl-add">+4</div>
+        <div class="dl dl-add">+5</div>
+        <div class="dl dl-add">+6</div>
+        <div class="dl dl-add">+7</div>
+        <div class="dl dl-add">+8</div>
+        <div class="dl dl-add">+9</div>
+        <div class="dl dl-add">+10</div>
+        <div class="dl dl-add">+11</div>
+        <div class="dl dl-add">+12</div>
+        <div class="dl dl-add">+13</div>
+        <div class="dl dl-add">+14</div>
+        <div class="dl dl-add">+15</div>
+        <div class="dl dl-add">+16</div>
+        <div class="dl dl-add">+17</div>
+        <div class="dl dl-add">+18</div>
+        <div class="dl dl-add">+19</div>
+        <div class="dl dl-add">+20</div>
+        <div class="dl dl-add">+21</div>
+        <div class="dl dl-add">+22</div>
+        <div class="dl dl-add">+23</div>
+        <div class="dl dl-add">+24</div>
+        <div class="dl dl-add">+25</div>
+        <div class="dl dl-add">+26</div>
+        <div class="dl dl-add">+27</div>
+        <div class="dl dl-add">+28</div>
+        <div class="dl dl-add">+29</div>
+        <div class="dl dl-add">+30</div>
+        <div class="dl dl-add">+31</div>
+        <div class="dl dl-ctx"> 定休日</div>
+        <div class="dl dl-ctx"> 試飲会</div>
+        <div class="dl dl-ctx"> ワイン会・地酒会</div>
+      </div>
+    </div>
+    
+  </article>
+  
+  <article class="card page">
+    <div class="page-head">
+      <span class="badge b-changed"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>変更</span>
+      <h3 class="page-url"><a href="https://harada-sake.jp/terre de ciel.html" target="_blank" rel="noopener">https://harada-sake.jp/terre de ciel.html</a></h3>
+      
+      <span class="page-stats"><span class="p">+74</span> / <span class="m">−137</span> 行</span>
+      
+    </div>
+    
+    <div class="diff" tabindex="0" role="region" aria-label="差分">
+      <div class="diff-in">
+        <div class="dl dl-info">---</div>
+        <div class="dl dl-info">+++</div>
+        <div class="dl dl-info">@@ -6,6 +6,80 @@</div>
+        <div class="dl dl-ctx"> プライバシー・ポリシー</div>
+        <div class="dl dl-ctx"> イベント</div>
+        <div class="dl dl-ctx"> テールドシエル　　　　　　　長野県小諸市</div>
+        <div class="dl dl-add">+レザン　メルロー　2025</div>
+        <div class="dl dl-add">+木苺、プラム、スモーキーな香り。</div>
+        <div class="dl dl-add">+木苺の小さい赤い果実の果実味と酸味、ライト～ミディアムボディだが味わいは密度がある。</div>
+        <div class="dl dl-add">+牛、鴨などの赤みの肉を使った料理と合わせたいです。まだまだ若いので少し熟成をさせる事を希望します。</div>
+        <div class="dl dl-add">+100%除梗しマセラシオン。ファイバータンクで野生酵母で発酵、7ヵ月樽熟成。</div>
+        <div class="dl dl-add">+アルコール：12.5％</div>
+        <div class="dl dl-add">+ブドウ：メルロー100％（高山村産）</div>
+        <div class="dl dl-add">+生産本数：2024本</div>
+        <div class="dl dl-add">+price：3960円　/750ML</div>
+        <div class="dl dl-add">+ソーヴィニヨン　アン　ピエス　2024</div>
+        <div class="dl dl-add">+アン　ピエスとはイノックス熟成後に樽で熟成したと言う意味。</div>
+        <div class="dl dl-add">+香りは現状閉じていて、レモン、黄色のかんきつ類、火打石の香り。</div>
+        <div class="dl dl-add">+口中もレモン、黄色の柑橘類の果実味と酸味、、樽のニュアンスよりも黄色の柑橘類の味わい。</div>
+        <div class="dl dl-add">+余韻では酸味と旨みが広がる。まだまだ閉じているので抜栓まで最低2～3年ほど待っていただく事を推奨します。</div>
+        <div class="dl dl-add">+発酵・熟成：ダイレクトプレスで野生酵母で発酵。イノックスで10ヵ月熟成後樽で12ヵ月熟成。</div>
+        <div class="dl dl-add">+アルコール：12.0％</div>
+        <div class="dl dl-add">+ブドウ：ソーヴィニヨンブラン100％</div>
+        <div class="dl dl-add">+生産本数：647本</div>
+        <div class="dl dl-add">+price：6600円　/750ML</div>
+        <div class="dl dl-add">+（試飲会後の14日から販売予定）</div>
+        <div class="dl dl-add">+シャルドネ　2025</div>
+        <div class="dl dl-add">+香りはリンゴやカスタード、やさしい香り。</div>
+        <div class="dl dl-add">+口中もリンゴの果実味とカスタードのまろやかな味わいがあり香ばしい余韻が広がる。</div>
+        <div class="dl dl-add">+果実味と樽の風味がマッチするまで少し待ちたいところです。</div>
+        <div class="dl dl-add">+2年後以降の抜栓推奨。</div>
+        <div class="dl dl-add">+醗酵：熟成：ダイレクトプレスで樽内で野生酵母発酵、10ヵ月樽熟成。</div>
+        <div class="dl dl-add">+アルコール：12.5％</div>
+        <div class="dl dl-add">+ブドウ：シャルドネ100％</div>
+        <div class="dl dl-add">+生産本数：782本</div>
+        <div class="dl dl-add">+price：6050円　/750ML</div>
+        <div class="dl dl-add">+（試飲会後の14日から販売予定）</div>
+        <div class="dl dl-add">+ブルージュ　2025</div>
+        <div class="dl dl-add">+ピノノワールの赤仕込みと白仕込みをビン詰め前にアッサンブラージュ。</div>
+        <div class="dl dl-add">+香りはスミレ、イチゴ、ラズベリー。</div>
+        <div class="dl dl-add">+口中はジューシーでタンニンは少なく、旨みと滑らかな酸味が余韻に広がります。</div>
+        <div class="dl dl-add">+ワインの温度や抜栓からの時間で赤と白の要素が変わっていくのを楽しんでほしいです。</div>
+        <div class="dl dl-add">+少し落ち着かせて半年後以降から飲んでも楽しんでいただけると思います。</div>
+        <div class="dl dl-add">+醗酵・熟成：マセラシオンとダイレクトプレスで野生酵母発酵、10ヵ月樽熟成。</div>
+        <div class="dl dl-add">+アルコール：12.5％</div>
+        <div class="dl dl-add">+ブドウ：ピノノワール100％（マセラシオン50％、ダイレクトプレス50％）</div>
+        <div class="dl dl-add">+生産本数：569本</div>
+        <div class="dl dl-add">+price：6050円　/750ML</div>
+        <div class="dl dl-add">+（試飲会後の14日から販売予定）</div>
+        <div class="dl dl-add">+メルロー　2025</div>
+        <div class="dl dl-add">+香りはカシスやグリーンノート、夏の山の中の土やみどりのニュアンス。</div>
+        <div class="dl dl-add">+紫から黒の果実と緑のニュアンスはまだまだ若い印象です。</div>
+        <div class="dl dl-add">+印象としてワインに感じる初夏の緑の山の中の景色が秋の紅葉の山の中に変わった時に飲んでいただけたら幸いです。</div>
+        <div class="dl dl-add">+最低４～５年以降の抜栓を推奨します。</div>
+        <div class="dl dl-add">+醗酵/熟成：ファイバータンクでマセラシオン野生酵母発酵、10か月樽熟成。</div>
+        <div class="dl dl-add">+アルコール：13.0％</div>
+        <div class="dl dl-add">+ブドウ：メルロー100％</div>
+        <div class="dl dl-add">+生産本数：548本</div>
+        <div class="dl dl-add">+price：6050円　/750ML</div>
+        <div class="dl dl-add">+（試飲会後の14日から販売予定）</div>
+        <div class="dl dl-add">+カベルネフラン　2025</div>
+        <div class="dl dl-add">+香りはグリーンノート、ブルーベリー、鉄分。</div>
+        <div class="dl dl-add">+口中も肉のジューシーな旨味とハーバルでスパイシーなタンニン。</div>
+        <div class="dl dl-add">+まだ若いので4～5年後以降の抜栓を推奨します。</div>
+        <div class="dl dl-add">+発酵・熟成：イノックスタンクでマセラシオン野生酵母発酵、10ヵ月樽熟成。</div>
+        <div class="dl dl-add">+アルコール：12.0％</div>
+        <div class="dl dl-add">+ブドウ：カベルネフラン100％</div>
+        <div class="dl dl-add">+生産本数：1389本</div>
+        <div class="dl dl-add">+price：6050円　/750ML</div>
+        <div class="dl dl-add">+（試飲会後の14日から販売予定）</div>
+        <div class="dl dl-add">+ピノグリ　2025</div>
+        <div class="dl dl-add">+香りはラズベリー、ザクロ、シナモン、少し紅茶など果実味とスパイスのある香り。</div>
+        <div class="dl dl-add">+味わいはジューシーで旨味の中に果実味とスパイス、緻密なタンニンが広がる。</div>
+        <div class="dl dl-add">+半年後から楽しんでいただけると思いますし、2～3年後以降の落ち着いてきてからもさらに楽しんでいただけると思います。</div>
+        <div class="dl dl-add">+醗酵・熟成：ファイバー及びイノックスタンクでマセラシオン野生酵母発酵、10ヵ月樽熟成。</div>
+        <div class="dl dl-add">+アルコール：13.0％</div>
+        <div class="dl dl-add">+ブドウ：ピノグリ100％</div>
+        <div class="dl dl-add">+生産本数：859本</div>
+        <div class="dl dl-add">+price：6050円　/750ML</div>
+        <div class="dl dl-add">+（試飲会後の14日から販売予定）</div>
+        <div class="dl dl-ctx"> レザン　シャルドネ　2025</div>
+        <div class="dl dl-ctx"> 発酵がなかなか終わらずビン詰め前まで来てしまったため乳酸菌による揮発酸があります。</div>
+        <div class="dl dl-ctx"> 香りはレモン、白い花、揮発酸も少しあります。</div>
+        <div class="dl dl-info">@@ -27,143 +101,6 @@</div>
+        <div class="dl dl-ctx"> 生産本数：1414本</div>
+        <div class="dl dl-ctx"> price：3960円　/750ML</div>
+        <div class="dl dl-ctx"> （完売しました）</div>
+        <div class="dl dl-del">-レザン　メルロー　2025</div>
+        <div class="dl dl-del">-木苺、プラム、スモーキーな香り。</div>
+        <div class="dl dl-del">-木苺の小さい赤い果実の果実味と酸味、ライト～ミディアムボディだが味わいは密度がある。</div>
+        <div class="dl dl-del">-牛、鴨などの赤みの肉を使った料理と合わせたいです。まだまだ若いので少し熟成をさせる事を希望します。</div>
+        <div class="dl dl-del">-100%除梗しマセラシオン。ファイバータンクで野生酵母で発酵、7ヵ月樽熟成。</div>
+        <div class="dl dl-del">-アルコール：12.5％</div>
+        <div class="dl dl-del">-ブドウ：メルロー100％（高山村産）</div>
+        <div class="dl dl-del">-生産本数：2024本</div>
+        <div class="dl dl-del">-price：3960円　/750ML</div>
+        <div class="dl dl-del">-レザン　オランジュ　2025</div>
+        <div class="dl dl-del">-オレンジ茶、ジャスミン茶などの煎じた香り。軽やかだがタンニンも感じられるボディがあります。</div>
+        <div class="dl dl-del">-ワインは紅茶の旨み、酸味、タンニンともに柔らかい。</div>
+        <div class="dl dl-del">-油を使った料理からおでんなどの出汁の料理など幅広く楽しんでいただけると思います。</div>
+        <div class="dl dl-del">-90％全房発酵、10％スキンコンタクト。4ヵ月樽熟成。</div>
+        <div class="dl dl-del">-アルコール：11.5％</div>
+        <div class="dl dl-del">-ブドウ：シャルドネ100％（高山村産）</div>
+        <div class="dl dl-del">-生産本数：1152本</div>
+        <div class="dl dl-del">-price：3740円　/750ML</div>
+        <div class="dl dl-del">-（完売しました）</div>
+        <div class="dl dl-del">-レザン　ローズ　2025</div>
+        <div class="dl dl-del">-イチジクの酸味のある果実の野性味ある香り。</div>
+        <div class="dl dl-del">-赤い果実の旨味と白い果実の酸味のボディ。</div>
+        <div class="dl dl-del">-食材を生かした酸味の効いたソースの料理と相性が良いと思います。</div>
+        <div class="dl dl-del">-赤身のお肉にバルサミコソースなど。</div>
+        <div class="dl dl-del">-メルローは全量除梗、シャルドネはスキンコンタクト。4ヶ月樽熟成。</div>
+        <div class="dl dl-del">-アルコール：12.0％</div>
+        <div class="dl dl-del">-ブドウ：メルロー65％、シャルドネ35％（高山村産）</div>
+        <div class="dl dl-del">-生産本数：2018本</div>
+        <div class="dl dl-del">-price：3740円　/750ML</div>
+        <div class="dl dl-del">-（完売しました）</div>
+        <div class="dl dl-del">-レザン　アン　ルージュ　2025</div>
+        <div class="dl dl-del">-チェリー、ラズベリー赤い果実にミントの清涼感の香り。</div>
+        <div class="dl dl-del">-軽やかだが細かいタンニンと旨味が広がり密度がある味わい。</div>
+        <div class="dl dl-del">-赤身の食材、鴨肉や牛フィレ、少し脂ののったマグロやカツオを醤油や和風ベースのソースとの相性も良いと思います。</div>
+        <div class="dl dl-del">-ブドウは100％除梗、4ヶ月樽熟成。</div>
+        <div class="dl dl-del">-アルコール：11.5％</div>
+        <div class="dl dl-del">-ブドウ：メルロー15％、カベルネフラン60%、カベルネソーヴィニヨン25%（高山村）</div>
+        <div class="dl dl-del">-生産本数：1992本</div>
+        <div class="dl dl-del">-price：3740円　/750ML</div>
+        <div class="dl dl-del">-（完売しました）</div>
+        <div class="dl dl-del">-レザン　ドゥ　ルージュ　2025</div>
+        <div class="dl dl-del">-ラズベリー、ゼラニウム、少しスモーキーな香り。</div>
+        <div class="dl dl-del">-ジューシーで活き活きとした赤い果実味が広がり、柔らかいタンニンが余韻に残る味わい。</div>
+        <div class="dl dl-del">-ソーセージやベーコンどのジューシーなお料理とも楽しんでいただきたいです。</div>
+        <div class="dl dl-del">-今からでも楽しんでいただけると思います。</div>
+        <div class="dl dl-del">-ブドウは100％除梗、4ヶ月樽熟成。</div>
+        <div class="dl dl-del">-アルコール：12.5％</div>
+        <div class="dl dl-del">-ブドウ：メルロー85％、カベルネフラン15%（高山村産）</div>
+        <div class="dl dl-del">-生産本数：2007本</div>
+        <div class="dl dl-del">-price：3740円　/750ML</div>
+        <div class="dl dl-del">-（完売しました）</div>
+        <div class="dl dl-del">-レザン　トロワ　ルージュ　2025</div>
+        <div class="dl dl-del">-スミレ、ラズベリー、木苺の香り。</div>
+        <div class="dl dl-del">-ラズベリーや木苺の活き活きとした果実味と酸味、ジューシーな味わい。</div>
+        <div class="dl dl-del">-タンニンも柔らかく、旨味と酸味が余韻に残る。</div>
+        <div class="dl dl-del">-赤い小さい果実の酸味が特徴で、鴨のコンフィ、ソーセージや豚肉のローストなどとの相性が良さそうです。</div>
+        <div class="dl dl-del">-ブドウは100％除梗、4ヶ月樽熟成。</div>
+        <div class="dl dl-del">-アルコール：12.5％</div>
+        <div class="dl dl-del">-ブドウ：メルロー30％、カベルネフラン70%（高山村産）</div>
+        <div class="dl dl-del">-生産本数：1948本</div>
+        <div class="dl dl-del">-price：3740円　/750ML</div>
+        <div class="dl dl-del">-（完売しました）</div>
+        <div class="dl dl-del">-シャルドネ　2024</div>
+        <div class="dl dl-del">-醗酵：ダイレクトプレス野生酵母</div>
+        <div class="dl dl-del">-醗酵容器：古樽（500L樽、228L樽）</div>
+        <div class="dl dl-del">-MLF（乳酸発酵）：樽内　　　　　熟成容器：10か月樽熟成</div>
+        <div class="dl dl-del">-亜硫酸：　無添加　　　 アルコール：11.5％</div>
+        <div class="dl dl-del">-ブドウ：シャルドネ85％、サヴァニャン15％</div>
+        <div class="dl dl-del">-生産本数：1823本</div>
+        <div class="dl dl-del">-price：5720円　/750ML</div>
+        <div class="dl dl-del">-（完売しました）</div>
+        <div class="dl dl-del">-ラ・フルール　2024</div>
+        <div class="dl dl-del">-醗酵：野生酵母</div>
+        <div class="dl dl-del">-醗酵容器：古樽（500L樽、228L樽）</div>
+        <div class="dl dl-del">-MLF（乳酸発酵）：樽内　　　　　熟成容器：11か月樽熟成</div>
+        <div class="dl dl-del">-亜硫酸：無添加　　　　　　　 　アルコール：12.0％</div>
+        <div class="dl dl-del">-ブドウ：ピノノワール100％</div>
+        <div class="dl dl-del">-生産本数：991本</div>
+        <div class="dl dl-del">-price：5720円　/750ML</div>
+        <div class="dl dl-del">-（完売しました）</div>
+        <div class="dl dl-del">-ル・オワゾ　2024</div>
+        <div class="dl dl-del">-醗酵：マセラシオン野生酵母</div>
+        <div class="dl dl-del">-醗酵容器：イノックスとファイバータンク</div>
+        <div class="dl dl-del">-MLF（乳酸発酵）：樽内　　　　　熟成容器：10か月樽熟成</div>
+        <div class="dl dl-del">-亜硫酸：20ppm　　　　　　　 　 アルコール：11.0％</div>
+        <div class="dl dl-del">-ブドウ：カベルネフラン73％、メルロー27％</div>
+        <div class="dl dl-del">-生産本数：1603本</div>
+        <div class="dl dl-del">-price：5720円　/750ML</div>
+        <div class="dl dl-del">-（完売しました）</div>
+        <div class="dl dl-del">-ル・ヴァン　2024</div>
+        <div class="dl dl-del">-醗酵：ダイレクトプレス野生酵母</div>
+        <div class="dl dl-del">-醗酵容器：500Ｌ樽</div>
+        <div class="dl dl-del">-MLF（乳酸発酵）：樽内</div>
+        <div class="dl dl-del">-熟成容器：10か月樽熟成</div>
+        <div class="dl dl-del">-亜硫酸：無添加　　　　 　　　 アルコール：12.0％</div>
+        <div class="dl dl-del">-ブドウ：シャルドネ36％、ピノグリ33％、ソーヴィニヨンブラン22％、リースリング9％</div>
+        <div class="dl dl-del">-生産本数：641本</div>
+        <div class="dl dl-del">-price：5720円　/750ML</div>
+        <div class="dl dl-del">-（完売しました）</div>
+        <div class="dl dl-del">-ソーヴィニヨンブラン　2024</div>
+        <div class="dl dl-del">-醗酵：ダイレクトプレス野生酵母</div>
+        <div class="dl dl-del">-醗酵容器：卵型ベトンタンク、イノックスタンク</div>
+        <div class="dl dl-del">-MLF（乳酸発酵）：卵型ベトンタンク、イノックスタンク</div>
+        <div class="dl dl-del">-熟成容器:ベトン、イノックスタンク7か月樽熟成</div>
+        <div class="dl dl-del">-亜硫酸：無添加</div>
+        <div class="dl dl-del">-アルコール：12.0％</div>
+        <div class="dl dl-del">-ブドウ：ソーヴィニヨンブラン100％</div>
+        <div class="dl dl-del">-生産本数：1248本</div>
+        <div class="dl dl-del">-price：6050円　/750ML</div>
+        <div class="dl dl-del">-（完売しました）</div>
+        <div class="dl dl-del">-ピノノワール　2024</div>
+        <div class="dl dl-del">-醗酵：マセラシオン野生酵母</div>
+        <div class="dl dl-del">-醗酵容器：卵型ベトンタンク、ファイバータンク</div>
+        <div class="dl dl-del">-MLF（乳酸発酵）：樽内　　　　　熟成容器：10か月樽熟成</div>
+        <div class="dl dl-del">-亜硫酸：無添加　　　　　 　　　 アルコール：12.0％</div>
+        <div class="dl dl-del">-ブドウ：ピノノワール100％</div>
+        <div class="dl dl-del">-生産本数：1442本</div>
+        <div class="dl dl-del">-price：6050円　/750ML</div>
+        <div class="dl dl-del">-（完売しました）</div>
+        <div class="dl dl-del">-ラ　リョンヌ　2024</div>
+        <div class="dl dl-del">-醗酵：ダイレクトプレス野生酵母</div>
+        <div class="dl dl-del">-醗酵容器：228Ｌ樽</div>
+        <div class="dl dl-del">-MLF（乳酸発酵）：樽内　　　　　熟成容器：10か月樽熟成</div>
+        <div class="dl dl-del">-亜硫酸：無添加　　　　　 　　　 アルコール：12.0％</div>
+        <div class="dl dl-del">-ブドウ：ピノグリ75％、ピノノワール25％</div>
+        <div class="dl dl-del">-生産本数：1150本</div>
+        <div class="dl dl-del">-price：5720円　/750ML</div>
+        <div class="dl dl-del">-（完売しました）</div>
+        <div class="dl dl-del">-シラー　2024</div>
+        <div class="dl dl-del">-醗酵：マセラシオン野生酵母</div>
+        <div class="dl dl-del">-醗酵容器：卵型ベトンタンク、イノックスタンク</div>
+        <div class="dl dl-del">-MLF（乳酸発酵）：樽内　　　　　熟成容器：10か月樽熟成</div>
+        <div class="dl dl-del">-亜硫酸：無添加　　　　　 　　　 アルコール：10.5％</div>
+        <div class="dl dl-del">-ブドウ：シラー100％</div>
+        <div class="dl dl-del">-生産本数：856本</div>
+        <div class="dl dl-del">-price：6050円　/750ML</div>
+        <div class="dl dl-del">-（完売しました）</div>
+        <div class="dl dl-ctx"> HOME</div>
+        <div class="dl dl-ctx"> フェイスブック</div>
+        <div class="dl dl-ctx"> はらだ商店について</div>
+      </div>
+    </div>
+    
+  </article>
+  
+</section>
+
+
+
+
+
+<section aria-label="変更なしのページ">
+  <details class="card fold">
+    <summary>
+      <span class="fold-title"><span class="badge b-ok"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>変更なし</span><span class="fold-note">169件のURLを表示</span></span>
+      <svg class="chev" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+    </summary>
+    <div class="urls">
+      <div>https://harada-sake.jp/j%20wine.html</div>
+      <div>https://harada-sake.jp/arimax.html</div>
+      <div>https://harada-sake.jp/tada.html</div>
+      <div>https://harada-sake.jp/chiba.html</div>
+      <div>https://harada-sake.jp/syoucyu.html</div>
+      <div>https://harada-sake.jp/j wine.html</div>
+      <div>https://harada-sake.jp/ferme 36.html</div>
+      <div>https://harada-sake.jp/soleil.html</div>
+      <div>https://harada-sake.jp/yamazaki.html</div>
+      <div>https://harada-sake.jp/furano.html</div>
+      <div>https://harada-sake.jp/tokapuchi.html</div>
+      <div>https://harada-sake.jp/sapporo.html</div>
+      <div>https://harada-sake.jp/miyamoto.html</div>
+      <div>https://harada-sake.jp/hase.html</div>
+      <div>https://harada-sake.jp/hamada.html</div>
+      <div>https://harada-sake.jp/10R.html</div>
+      <div>https://harada-sake.jp/kyoeido.html</div>
+      <div>https://harada-sake.jp/nikisangyo.html</div>
+      <div>https://harada-sake.jp/natural wine 2.html</div>
+      <div>https://harada-sake.jp/fujino.html</div>
+      <div>https://harada-sake.jp/kondo.html</div>
+      <div>https://harada-sake.jp/contact.html</div>
+      <div>https://harada-sake.jp/hide.html</div>
+      <div>https://harada-sake.jp/privacy policy.html</div>
+      <div>https://harada-sake.jp/misono.html</div>
+      <div>https://harada-sake.jp/shinga.html</div>
+      <div>https://harada-sake.jp/takizawa.html</div>
+      <div>https://harada-sake.jp/north creek farm.html</div>
+      <div>https://harada-sake.jp/torocco.html</div>
+      <div>https://harada-sake.jp/izutu.html</div>
+      <div>https://harada-sake.jp/oyamada.html</div>
+      <div>https://harada-sake.jp/YMW.html</div>
+      <div>https://harada-sake.jp/mongaku.html</div>
+      <div>https://harada-sake.jp/yukikawa.html</div>
+      <div>https://harada-sake.jp/yamadado.html</div>
+      <div>https://harada-sake.jp/hitomi.html</div>
+      <div>https://harada-sake.jp/natural wine.html</div>
+      <div>https://harada-sake.jp/housui.html</div>
+      <div>https://harada-sake.jp/uramoto.html</div>
+      <div>https://harada-sake.jp/sake.html</div>
+      <div>https://harada-sake.jp/hasegawa.html</div>
+      <div>https://harada-sake.jp/raison.html</div>
+      <div>https://harada-sake.jp/ebeotu.html</div>
+      <div>https://harada-sake.jp/inisye.html</div>
+      <div>https://harada-sake.jp/tomapu.html</div>
+      <div>https://harada-sake.jp/rubai.html</div>
+      <div>https://harada-sake.jp/tokachi.html</div>
+      <div>https://harada-sake.jp/due punti.html</div>
+      <div>https://harada-sake.jp/hatano.html</div>
+      <div>https://harada-sake.jp/atsushi.html</div>
+      <div>https://harada-sake.jp/coco.html</div>
+      <div>https://harada-sake.jp/marumegane.html</div>
+      <div>https://harada-sake.jp/chitose.html</div>
+      <div>https://harada-sake.jp/yui.html</div>
+      <div>https://harada-sake.jp/company.html</div>
+      <div>https://harada-sake.jp/mizuki nakai.html</div>
+      <div>https://harada-sake.jp/bless.html</div>
+      <div>https://harada-sake.jp/hokkaido.html</div>
+      <div>https://harada-sake.jp/postage.html</div>
+      <div>https://harada-sake.jp/montille.html</div>
+      <div>https://harada-sake.jp/aizawa.html</div>
+      <div>https://harada-sake.jp/maro wines.html</div>
+      <div>https://harada-sake.jp/kosei.html</div>
+      <div>https://harada-sake.jp/choco true farm.html</div>
+      <div>https://harada-sake.jp/ponkotu.html</div>
+      <div>https://harada-sake.jp/ito.html</div>
+      <div>https://harada-sake.jp/yoka.html</div>
+      <div>https://harada-sake.jp/towa.html</div>
+      <div>https://harada-sake.jp/lowbrow craft.html</div>
+      <div>https://harada-sake.jp/event.html</div>
+      <div>https://harada-sake.jp/tonoto.html</div>
+      <div>https://harada-sake.jp/turuyama.html</div>
+      <div>https://harada-sake.jp/takahiko.html</div>
+      <div>https://harada-sake.jp/harbiose.html</div>
+      <div>https://harada-sake.jp/ichi.html</div>
+      <div>https://harada-sake.jp/shigei.html</div>
+      <div>https://harada-sake.jp/nobori.html</div>
+      <div>https://harada-sake.jp/gin no mizu.html</div>
+      <div>https://harada-sake.jp/tominohouzan.html</div>
+      <div>https://harada-sake.jp/banryoku.html</div>
+      <div>https://harada-sake.jp/hozan jousen.html</div>
+      <div>https://harada-sake.jp/mitake.html</div>
+      <div>https://harada-sake.jp/Daniele Portinari.html</div>
+      <div>https://harada-sake.jp/Sato.html</div>
+      <div>https://harada-sake.jp/Piri Wein.html</div>
+      <div>https://harada-sake.jp/WeingutWeigand.html</div>
+      <div>https://harada-sake.jp/Dexheimer.html</div>
+      <div>https://harada-sake.jp/Il Moralizzatore.html</div>
+      <div>https://harada-sake.jp/AmosBaneres.html</div>
+      <div>https://harada-sake.jp/JudithBeck.html</div>
+      <div>https://harada-sake.jp/La Calabretta.html</div>
+      <div>https://harada-sake.jp/Muni.html</div>
+      <div>https://harada-sake.jp/La Biancara.html</div>
+      <div>https://harada-sake.jp/Giuaani.html</div>
+      <div>https://harada-sake.jp/Delinquente.html</div>
+      <div>https://harada-sake.jp/L&#39;Acino.html</div>
+      <div>https://harada-sake.jp/BK.html</div>
+      <div>https://harada-sake.jp/QuasarWines.html</div>
+      <div>https://harada-sake.jp/Liquid RR.html</div>
+      <div>https://harada-sake.jp/Cantina Giardino.html</div>
+      <div>https://harada-sake.jp/Trinchero.html</div>
+      <div>https://harada-sake.jp/Andrea Cervini.html</div>
+      <div>https://harada-sake.jp/No Control.html</div>
+      <div>https://harada-sake.jp/Catherine Riss.html</div>
+      <div>https://harada-sake.jp/Lou Dumont.html</div>
+      <div>https://harada-sake.jp/Bonhomme.html</div>
+      <div>https://harada-sake.jp/Fort Manel.html</div>
+      <div>https://harada-sake.jp/SebastienRiffault.html</div>
+      <div>https://harada-sake.jp/MarcelDeiss.html</div>
+      <div>https://harada-sake.jp/Cyril Alonso.html</div>
+      <div>https://harada-sake.jp/LaurentSaillard.html</div>
+      <div>https://harada-sake.jp/Descrambe.html</div>
+      <div>https://harada-sake.jp/Chahut et Prodiges.html</div>
+      <div>https://harada-sake.jp/Matthieu Dumarcher.html</div>
+      <div>https://harada-sake.jp/Reynald Heaule.html</div>
+      <div>https://harada-sake.jp/Les Cepheides.html</div>
+      <div>https://harada-sake.jp/MarcTempe.html</div>
+      <div>https://harada-sake.jp/JeanFoillard.html</div>
+      <div>https://harada-sake.jp/RolandSchmitt.html</div>
+      <div>https://harada-sake.jp/LeMasD&#39;Agalis.html</div>
+      <div>https://harada-sake.jp/Adrien DACQUIN.html</div>
+      <div>https://harada-sake.jp/JMDreyer.html</div>
+      <div>https://harada-sake.jp/JulienMeyer.html</div>
+      <div>https://harada-sake.jp/Elisabeth.html</div>
+      <div>https://harada-sake.jp/Le Clos du Tue-Boeuf.html</div>
+      <div>https://harada-sake.jp/Mai et Kenji.html</div>
+      <div>https://harada-sake.jp/Gimios.html</div>
+      <div>https://harada-sake.jp/Engel.html</div>
+      <div>https://harada-sake.jp/FondCypres.html</div>
+      <div>https://harada-sake.jp/Tutti Frutti Ananas.html</div>
+      <div>https://harada-sake.jp/Cossard.html</div>
+      <div>https://harada-sake.jp/Sonnette.html</div>
+      <div>https://harada-sake.jp/KevinDescombes.html</div>
+      <div>https://harada-sake.jp/Ginglinger.html</div>
+      <div>https://harada-sake.jp/Binner.html</div>
+      <div>https://harada-sake.jp/Julien Pineau.html</div>
+      <div>https://harada-sake.jp/Bornard.html</div>
+      <div>https://harada-sake.jp/LaBohemu.html</div>
+      <div>https://harada-sake.jp/KarimVIONNET.html</div>
+      <div>https://harada-sake.jp/NoellaMorantin.html</div>
+      <div>https://harada-sake.jp/Ruca.html</div>
+      <div>https://harada-sake.jp/Deux Terres.html</div>
+      <div>https://harada-sake.jp/Bruno Duchene.html</div>
+      <div>https://harada-sake.jp/Romain Henin.html</div>
+      <div>https://harada-sake.jp/Briseau.html</div>
+      <div>https://harada-sake.jp/AlexFoillard.html</div>
+      <div>https://harada-sake.jp/Mosse.html</div>
+      <div>https://harada-sake.jp/niseko.html</div>
+      <div>https://harada-sake.jp/dewazakura.html</div>
+      <div>https://harada-sake.jp/gohhou.html</div>
+      <div>https://harada-sake.jp/shidaizumi.html</div>
+      <div>https://harada-sake.jp/midorikawa.html</div>
+      <div>https://harada-sake.jp/minami.html</div>
+      <div>https://harada-sake.jp/kitanokatu.html</div>
+      <div>https://harada-sake.jp/kamikawa ryokukyu.html</div>
+      <div>https://harada-sake.jp/kamikawa hekiun.html</div>
+      <div>https://harada-sake.jp/fukutsukasa.html</div>
+      <div>https://harada-sake.jp/hassen.html</div>
+      <div>https://harada-sake.jp/kakuemon.html</div>
+      <div>https://harada-sake.jp/takasago.html</div>
+      <div>https://harada-sake.jp/hakkaizan.html</div>
+      <div>https://harada-sake.jp/essyu.html</div>
+      <div>https://harada-sake.jp/matumoto.html</div>
+      <div>https://harada-sake.jp/mikoturu.html</div>
+      <div>https://harada-sake.jp/michizakura.html</div>
+      <div>https://harada-sake.jp/reisen.html</div>
+      <div>https://harada-sake.jp/fukukomachi.html</div>
+      <div>https://harada-sake.jp/kitanonishiki.html</div>
+      <div>https://harada-sake.jp/kubota.html</div>
+    </div>
+  </details>
+</section>
+
+
+</main>
+<script>
+(function () {
+  var btns = document.querySelectorAll('[data-set-theme]');
+  function sync() {
+    var t = document.documentElement.getAttribute('data-theme');
+    btns.forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-set-theme') === t));
+    });
+  }
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () { window.wcmSetTheme(b.getAttribute('data-set-theme')); });
+  });
+  new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  sync();
+})();
+</script>
+
+</body>
+</html>
