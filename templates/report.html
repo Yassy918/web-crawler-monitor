@@ -1,9 +1,13 @@
 {% extends "base.html" %}
 {% from "macros.html" import badge, icon %}
+{% macro line(ln) -%}
+<{{ 'h3' if ln.tag == 'h' else 'p' }} class="{{ 'ln-' ~ ln.kind if ln.kind != 'same' else '' }} {{ 'li' if ln.tag == 'li' else '' }} {{ 'b' if ln.tag == 'b' else '' }}">{{ ln.html }}</{{ 'h3' if ln.tag == 'h' else 'p' }}>
+{%- endmacro %}
 {#
   generate_report() から渡される変数:
     timestamp, start_url, counts, changed_pages, unchanged_pages, pages_404
-  changed_pages の要素: status, url, added, deleted, new_lines, diff_lines[{type, text}]
+  changed_pages の要素: status, url, added, deleted, modified, new_lines,
+    segs[{seg: same|chg, ...}], groups[{id, kind, label, snippet}]
 #}
 {% set labels = {'changed': '変更', 'new': '新規', 'error': 'エラー'} %}
 
@@ -28,12 +32,51 @@
 .page-stats .p { color: var(--add-sign); font-weight: 700; }
 .page-stats .m { color: var(--del-sign); font-weight: 700; }
 .note { padding: 12px 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
-.diff { border-top: 1px solid var(--line); background: var(--sunken); overflow-x: auto; }
-.diff-in { min-width: max-content; padding: 8px 0; font-family: var(--mono); font-size: 13px; line-height: 1.8; }
-.dl { padding: 0 20px 0 16px; white-space: pre; border-left: 3px solid transparent; color: var(--ctx); }
-.dl-info { background: var(--meta); color: var(--muted); }
-.dl-add { background: var(--add-bg); color: var(--add-ink); border-left-color: var(--add-sign); font-weight: 500; }
-.dl-del { background: var(--del-bg); color: var(--del-ink); border-left-color: var(--del-sign); font-weight: 500; }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: start; }
+.side { display: none; }
+.side-in { position: sticky; top: 16px; display: flex; flex-direction: column; gap: 8px; }
+.side-h { font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: 0.08em; }
+.jl { display: flex; align-items: baseline; gap: 8px; min-height: 44px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--ink); font-size: 14px; text-align: left; cursor: pointer; width: 100%; font-family: inherit; }
+.jl:hover { background: var(--meta); }
+.jl .sn { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink2); }
+.k-add { color: var(--add-sign); font-weight: 700; white-space: nowrap; }
+.k-del { color: var(--del-sign); font-weight: 700; white-space: nowrap; }
+.k-mod { color: var(--ch-ink); font-weight: 700; white-space: nowrap; }
+.tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.btn { min-height: 44px; padding: 0 16px; border: 1px solid var(--chip-off-line); border-radius: 999px; background: transparent; color: var(--ink); font: inherit; font-size: 14px; cursor: pointer; }
+.btn:hover { background: var(--meta); }
+.paper { border-top: 1px solid var(--line); background: #fff; color: #222; padding: 16px clamp(12px, 3vw, 28px); font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif; font-size: 15px; line-height: 1.9; overflow-wrap: anywhere; }
+.paper p, .paper h3 { margin: 0 0 4px; }
+.paper h3 { font-size: 16px; font-weight: 700; line-height: 1.6; }
+.paper .li::before { content: "・"; }
+.paper .b { font-weight: 700; }
+.paper ins { background: #BFEACB; color: #0F3D22; text-decoration: underline; text-decoration-color: #14532D; }
+.paper del { background: #F8CFCF; color: #7A1B1B; }
+.chg { margin: 10px 0; padding: 6px 0; scroll-margin: 80px 0 120px; border-radius: 4px; }
+.chg.cur { outline: 3px solid #1D4ED8; outline-offset: 3px; }
+.chg-tags { display: flex; gap: 6px; margin-bottom: 4px; }
+.tg { display: inline-block; padding: 1px 10px; border-radius: 999px; color: #fff; font: 700 12px/1.6 "IBM Plex Sans JP", system-ui, sans-serif; }
+.tg-add { background: #14532D; } .tg-del { background: #A12020; } .tg-mod { background: #7A4300; }
+.ln-add, .ln-del, .ln-mod { padding: 4px 12px; margin: 2px 0; border-radius: 2px; border-left: 4px solid; }
+.ln-add { background: #D9F2E0; border-color: #14532D; }
+.ln-del { background: #FBE0E0; border-color: #A12020; color: #7A1B1B; }
+.ln-del p, .ln-del h3 { text-decoration: line-through; text-decoration-color: #A12020; }
+.ln-mod { background: #FFF6E0; border-color: #7A4300; }
+.same-fold { margin: 8px 0; }
+.same-fold summary { list-style: none; display: flex; align-items: center; justify-content: center; min-height: 44px; border: 1px dashed #98A4B3; border-radius: 6px; background: #F1F3F6; color: #3F4C5A; font: 14px "IBM Plex Sans JP", system-ui, sans-serif; cursor: pointer; }
+.same-fold summary::-webkit-details-marker { display: none; }
+.same-fold[open] summary { margin-bottom: 8px; }
+.jump { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; display: flex; align-items: center; gap: 10px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: var(--nav); border-top: 1px solid var(--nav-line); }
+.jump .nv { flex: 0 0 48px; height: 48px; border: 1px solid var(--chip-off-line); border-radius: 10px; background: var(--surface); color: var(--ink); font-size: 18px; cursor: pointer; }
+.jump .mid { flex: 1; min-width: 0; text-align: center; font-size: 13px; line-height: 1.5; }
+.jump .mid b { font-size: 14px; }
+.jump .mid span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink2); }
+@media (min-width: 960px) {
+  .layout { grid-template-columns: minmax(0, 1fr) 260px; }
+  .side { display: block; }
+  .jump { display: none; }
+}
+@media (max-width: 959px) { .wrap { padding-bottom: 104px; } }
 .fold { overflow: hidden; }
 .fold summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 0 16px; cursor: pointer; }
 .fold summary::-webkit-details-marker { display: none; }
@@ -75,33 +118,74 @@
 </section>
 
 {% if changed_pages %}
-<section class="stack">
-  <h2>変更・新規ページ</h2>
-  {% for page in changed_pages %}
-  <article class="card page">
-    <div class="page-head">
-      {{ badge(page.status, labels.get(page.status, page.status)) }}
-      <h3 class="page-url"><a href="{{ page.url }}" target="_blank" rel="noopener">{{ page.url }}</a></h3>
-      {% if page.status == 'changed' %}
-      <span class="page-stats"><span class="p">+{{ page.added }}</span> / <span class="m">−{{ page.deleted }}</span> 行</span>
-      {% endif %}
+{% set all_groups = [] %}
+{% for page in changed_pages %}{% for g in page.groups or [] %}{% if all_groups.append(g) %}{% endif %}{% endfor %}{% endfor %}
+<section class="layout" aria-label="変更・新規ページ">
+  <div class="stack" style="min-width:0">
+    <h2>変更・新規ページ</h2>
+    {% if all_groups %}
+    <div class="tools">
+      <button type="button" class="btn" id="toggle-same" aria-pressed="false">変更のない部分もすべて表示</button>
+      <span class="sub" style="margin:0">変更箇所 {{ all_groups|length }} 件</span>
     </div>
-    {% if page.status == 'changed' %}
-    <div class="diff" tabindex="0" role="region" aria-label="差分">
-      <div class="diff-in">
-        {%- for line in page.diff_lines %}
-        <div class="dl dl-{{ line.type }}">{{ line.text }}</div>
+    {% endif %}
+    {% for page in changed_pages %}
+    <article class="card page">
+      <div class="page-head">
+        {{ badge(page.status, labels.get(page.status, page.status)) }}
+        <h3 class="page-url"><a href="{{ page.url }}" target="_blank" rel="noopener">{{ page.url }}</a></h3>
+        {% if page.status == 'changed' %}
+        <span class="page-stats"><span class="p">＋{{ page.added }}</span> / <span class="m">−{{ page.deleted }}</span> / <span class="k-mod">～{{ page.modified }}</span> 行</span>
+        {% endif %}
+      </div>
+      {% if page.status == 'changed' %}
+      <div class="paper" role="region" aria-label="変更後のページ（変更箇所つき）" tabindex="0">
+        {%- for seg in page.segs %}
+        {%- if seg.seg == 'chg' %}
+        <div class="chg" id="{{ seg.id }}" data-kind="{{ seg.kind }}" data-label="{{ seg.label }}" data-snip="{{ seg.lines[0].text[:24] }}">
+          <div class="chg-tags"><span class="tg tg-{{ seg.kind }}">{{ seg.label }}</span></div>
+          {%- for ln in seg.lines %}
+          {{ line(ln) }}
+          {%- endfor %}
+        </div>
+        {%- else %}
+        {%- for ln in seg.head %}{{ line(ln) }}{% endfor %}
+        {%- if seg.hidden %}
+        <details class="same-fold"><summary>変更のない {{ seg.hidden|length }} 行を表示</summary>
+          {%- for ln in seg.hidden %}{{ line(ln) }}{% endfor %}
+        </details>
+        {%- endif %}
+        {%- for ln in seg.tail %}{{ line(ln) }}{% endfor %}
+        {%- endif %}
         {%- endfor %}
       </div>
+      {% elif page.status == 'new' %}
+      <div class="note">新規ページが追加されました（{{ page.new_lines }}行）</div>
+      {% else %}
+      <div class="note">取得エラー</div>
+      {% endif %}
+    </article>
+    {% endfor %}
+  </div>
+
+  {% if all_groups %}
+  <aside class="side" aria-label="変更箇所の一覧">
+    <div class="side-in">
+      <div class="side-h">変更箇所 {{ all_groups|length }} 件</div>
+      {%- for g in all_groups %}
+      <button type="button" class="jl" data-goto="{{ g.id }}"><span class="k-{{ g.kind }}">{{ {'add': '＋', 'del': '－', 'mod': '～'}[g.kind] }} {{ g.label }}</span><span class="sn">{{ g.snippet }}</span></button>
+      {%- endfor %}
     </div>
-    {% elif page.status == 'new' %}
-    <div class="note">新規ページが追加されました（{{ page.new_lines }}行）</div>
-    {% else %}
-    <div class="note">取得エラー</div>
-    {% endif %}
-  </article>
-  {% endfor %}
+  </aside>
+  {% endif %}
 </section>
+{% if all_groups %}
+<div class="jump" role="group" aria-label="変更箇所へ移動">
+  <button type="button" class="nv" id="jump-prev" aria-label="前の変更へ">◀</button>
+  <div class="mid" aria-live="polite"><b id="jump-pos">1 / {{ all_groups|length }}</b><span id="jump-label"></span></div>
+  <button type="button" class="nv" id="jump-next" aria-label="次の変更へ">▶</button>
+</div>
+{% endif %}
 {% endif %}
 
 {% if pages_404 %}
@@ -135,4 +219,43 @@
   </details>
 </section>
 {% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function () {
+  var groups = Array.prototype.slice.call(document.querySelectorAll('.chg'));
+  var i = 0, posEl = document.getElementById('jump-pos'), labEl = document.getElementById('jump-label');
+  var MARK = { add: '＋', del: '－', mod: '～' };
+  function show(n, scroll) {
+    if (!groups.length) return;
+    i = (n + groups.length) % groups.length;
+    groups.forEach(function (g) { g.classList.remove('cur'); });
+    var g = groups[i];
+    g.classList.add('cur');
+    var d = g.closest('details'); if (d) d.open = true;
+    if (posEl) posEl.textContent = (i + 1) + ' / ' + groups.length;
+    if (labEl) labEl.textContent = (MARK[g.dataset.kind] || '') + ' ' + g.dataset.label + '　' + g.dataset.snip;
+    if (scroll) g.scrollIntoView({ block: g.offsetHeight > window.innerHeight * 0.6 ? 'start' : 'center', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }
+  var prev = document.getElementById('jump-prev'), next = document.getElementById('jump-next');
+  if (prev) prev.addEventListener('click', function () { show(i - 1, true); });
+  if (next) next.addEventListener('click', function () { show(i + 1, true); });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-goto]'), function (b) {
+    b.addEventListener('click', function () {
+      var idx = groups.indexOf(document.getElementById(b.getAttribute('data-goto')));
+      if (idx >= 0) show(idx, true);
+    });
+  });
+  var tgl = document.getElementById('toggle-same');
+  if (tgl) tgl.addEventListener('click', function () {
+    var open = tgl.getAttribute('aria-pressed') !== 'true';
+    tgl.setAttribute('aria-pressed', String(open));
+    tgl.textContent = open ? '変更のない部分を折りたたむ' : '変更のない部分もすべて表示';
+    Array.prototype.forEach.call(document.querySelectorAll('.same-fold'), function (d) { d.open = open; });
+  });
+  if (groups.length) show(0, false);
+  if (groups.length) groups[0].classList.remove('cur');
+})();
+</script>
 {% endblock %}

@@ -10,6 +10,7 @@ import os
 import re
 import hashlib
 import difflib
+from difflib import SequenceMatcher
 import time
 import logging
 import smtplib
@@ -18,6 +19,7 @@ from email.mime.text import MIMEText
 from datetime import datetime, timezone, timedelta
 from urllib.parse import urljoin, urlparse
 from jinja2 import Environment, FileSystemLoader, select_autoescape
+from markupsafe import Markup, escape
 
 TEMPLATE_ENV = Environment(
     loader=FileSystemLoader(os.path.join(os.path.dirname(os.path.abspath(__file__)), "templates")),
@@ -100,6 +102,35 @@ def extract_text(html):
     lines = [l.strip() for l in text.splitlines() if l.strip()]
     return "\n".join(lines)
 
+# ── ブロック抽出（実ページ風の差分表示用） ────────────────
+HEADING_TAGS = {"h1", "h2", "h3", "h4", "h5", "h6"}
+
+def extract_blocks(html):
+    """
+    extract_text と同じ行分割で、(種別, テキスト) のリストを返す。
+    種別: h=見出し / li=リスト項目 / b=太字 / p=通常
+    ※ "\n".join(テキスト) は extract_text(html) と一致する。
+    """
+    soup = BeautifulSoup(html, "html.parser")
+    for tag in soup(["script", "style", "nav", "footer", "header", "noscript"]):
+        tag.decompose()
+    blocks = []
+    for node in soup.strings:
+        names = {p.name for p in node.parents if p.name}
+        if names & HEADING_TAGS:
+            kind = "h"
+        elif "li" in names:
+            kind = "li"
+        elif names & {"b", "strong"}:
+            kind = "b"
+        else:
+            kind = "p"
+        for line in str(node).splitlines():
+            line = line.strip()
+            if line:
+                blocks.append((kind, line))
+    return blocks
+
 # ── リンク収集 ────────────────────────────────────────────
 def collect_links(html, base_url, exclude_patterns):
     soup = BeautifulSoup(html, "html.parser")
@@ -136,6 +167,27 @@ def save_snapshot(url, text, snapshot_dir):
     with open(path, "w", encoding="utf-8") as f:
         f.write(text)
 
+def blocks_path(url, snapshot_dir):
+    return os.path.join(snapshot_dir, f"{hashlib.md5(url.encode()).hexdigest()}.json")
+
+def load_blocks(url, snapshot_dir, old_text=None):
+    """前回のブロック。JSONが無い（旧形式の）場合は、テキストの各行を通常ブロックとして復元する。"""
+    path = blocks_path(url, snapshot_dir)
+    if os.path.exists(path):
+        try:
+            with open(path, encoding="utf-8") as f:
+                return [(k, t) for k, t in json.load(f)]
+        except Exception as e:
+            log.warning(f"ブロック読み込み失敗: {path} → {e}")
+    if old_text is None:
+        return None
+    return [("p", l) for l in old_text.splitlines() if l.strip()]
+
+def save_blocks(url, blocks, snapshot_dir):
+    os.makedirs(snapshot_dir, exist_ok=True)
+    with open(blocks_path(url, snapshot_dir), "w", encoding="utf-8") as f:
+        json.dump(blocks, f, ensure_ascii=False, separators=(",", ":"))
+
 # ── 404URLをconfig.jsonの除外リストに自動追記 ────────────
 def append_404_to_exclude(url, config_path="config.json"):
     """
@@ -156,38 +208,155 @@ def append_404_to_exclude(url, config_path="config.json"):
         log.warning(f"除外リスト更新失敗: {e}")
 
 
-def compute_diff(old_text, new_text, url):
+# ── 実ページ風の差分ビュー ────────────────────────────────
+_TOKEN = re.compile(r"[A-Za-z0-9_]+|\s+|.", re.S)
+KIND_LABEL = {"add": "追加", "del": "削除", "mod": "変更"}
+
+
+def inline_diff(old, new):
+    """1行内の変更を <del>/<ins> で表した HTML（Markup）を返す。"""
+    a, b = _TOKEN.findall(old), _TOKEN.findall(new)
+    ops = SequenceMatcher(None, a, b, autojunk=False).get_opcodes()
+    # 変更に挟まれた1文字だけの一致は、細切れになって読みにくいので変更側に含める
+    for k in range(1, len(ops) - 1):
+        op, i1, i2, j1, j2 = ops[k]
+        if op == "equal" and (i2 - i1) <= 1 and ops[k - 1][0] != "equal" and ops[k + 1][0] != "equal":
+            ops[k] = ("replace", i1, i2, j1, j2)
+    out = []
+    for op, i1, i2, j1, j2 in ops:
+        if op == "equal":
+            out.append(escape("".join(a[i1:i2])))
+            continue
+        if i2 > i1:
+            out.append(Markup("<del>") + escape("".join(a[i1:i2])) + Markup("</del>"))
+        if j2 > j1:
+            out.append(Markup("<ins>") + escape("".join(b[j1:j2])) + Markup("</ins>"))
+    return Markup("").join(out)
+
+
+def _pair_lines(olds, news):
+    """置換された範囲で、よく似た行同士を対応付ける（順序を保つ）。戻り値: [(i or None, j or None)]"""
+    pairs = []
+    if len(olds) * len(news) <= 400:
+        j0 = 0
+        for i, o in enumerate(olds):
+            best = None
+            for j in range(j0, len(news)):
+                m = SequenceMatcher(None, o, news[j], autojunk=False)
+                if m.real_quick_ratio() < 0.6 or m.quick_ratio() < 0.6:
+                    continue
+                r = m.ratio()
+                if r >= 0.6 and (best is None or r > best[0]):
+                    best = (r, j)
+            if best:
+                pairs.append((i, best[1]))
+                j0 = best[1] + 1
+    result, i, j = [], 0, 0
+    for pi, pj in pairs + [(len(olds), len(news))]:
+        result += [(k, None) for k in range(i, pi)]
+        result += [(None, k) for k in range(j, pj)]
+        if pi < len(olds):
+            result.append((pi, pj))
+        i, j = pi + 1, pj + 1
+    return result
+
+
+def build_diff_lines(old_blocks, new_blocks):
+    """新旧のブロックを突き合わせ、[{kind, tag, html, text}] を表示順に返す。kind: same/add/del/mod"""
+    old_t = [t for _, t in old_blocks]
+    new_t = [t for _, t in new_blocks]
+    lines = []
+    for op, i1, i2, j1, j2 in SequenceMatcher(None, old_t, new_t, autojunk=False).get_opcodes():
+        if op == "equal":
+            for k in range(j1, j2):
+                lines.append({"kind": "same", "tag": new_blocks[k][0], "html": escape(new_t[k]), "text": new_t[k]})
+        elif op == "insert":
+            for k in range(j1, j2):
+                lines.append({"kind": "add", "tag": new_blocks[k][0], "html": escape(new_t[k]), "text": new_t[k]})
+        elif op == "delete":
+            for k in range(i1, i2):
+                lines.append({"kind": "del", "tag": old_blocks[k][0], "html": escape(old_t[k]), "text": old_t[k]})
+        else:  # replace
+            for i, j in _pair_lines(old_t[i1:i2], new_t[j1:j2]):
+                if i is not None and j is not None:
+                    o, n = old_t[i1 + i], new_t[j1 + j]
+                    lines.append({"kind": "mod", "tag": new_blocks[j1 + j][0], "html": inline_diff(o, n), "text": n})
+                elif i is not None:
+                    lines.append({"kind": "del", "tag": old_blocks[i1 + i][0], "html": escape(old_t[i1 + i]), "text": old_t[i1 + i]})
+                else:
+                    lines.append({"kind": "add", "tag": new_blocks[j1 + j][0], "html": escape(new_t[j1 + j]), "text": new_t[j1 + j]})
+    return lines
+
+
+def build_view(lines, page_id, context=3, min_fold=3):
+    """
+    表示用に整形する。
+      segs  : 変更なし(same) と 変更のまとまり(chg) の並び。変更なしが長い所は折りたたみ（前後 context 行は見せる）
+      groups: 変更のまとまりの一覧（ジャンプ用）
+    """
+    runs = []  # [(is_change, [line...])]
+    for ln in lines:
+        is_chg = ln["kind"] != "same"
+        if runs and runs[-1][0] == is_chg:
+            runs[-1][1].append(ln)
+        else:
+            runs.append((is_chg, [ln]))
+
+    segs, groups = [], []
+    for idx, (is_chg, items) in enumerate(runs):
+        if is_chg:
+            kinds = {x["kind"] for x in items}
+            kind = next(iter(kinds)) if len(kinds) == 1 else "mod"
+            gid = f"{page_id}-{len(groups) + 1}"
+            snippet = next((x["text"] for x in items if x["text"]), "")
+            groups.append({"id": gid, "kind": kind, "label": KIND_LABEL[kind], "snippet": snippet[:24]})
+            segs.append({"seg": "chg", "id": gid, "kind": kind, "label": KIND_LABEL[kind], "lines": items})
+            continue
+        head_n = context if idx > 0 else 0                 # 直前に変更がある
+        tail_n = context if idx < len(runs) - 1 else 0     # 直後に変更がある
+        if len(items) - head_n - tail_n >= min_fold:
+            segs.append({
+                "seg": "same",
+                "head": items[:head_n],
+                "hidden": items[head_n:len(items) - tail_n],
+                "tail": items[len(items) - tail_n:],
+            })
+        else:
+            segs.append({"seg": "same", "head": items, "hidden": [], "tail": []})
+    return segs, groups
+
+
+def compute_diff(old_text, new_text, url, old_blocks=None, new_blocks=None, page_id="p0"):
     if old_text is None:
         return {"url": url, "status": "new", "diff_html": "", "old_lines": 0, "new_lines": len(new_text.splitlines())}
-    
+
     old_lines = old_text.splitlines(keepends=True)
     new_lines = new_text.splitlines(keepends=True)
-    
+
     diff = list(difflib.unified_diff(old_lines, new_lines, lineterm=""))
-    
+
     if not diff:
         return {"url": url, "status": "unchanged", "diff_html": "", "old_lines": len(old_lines), "new_lines": len(new_lines)}
-    
-    # 差分をHTML用に整形
-    diff_lines = []
-    for line in diff:
-        if line.startswith("+++") or line.startswith("---") or line.startswith("@@"):
-            diff_lines.append({"type": "info", "text": line.rstrip()})
-        elif line.startswith("+"):
-            diff_lines.append({"type": "add", "text": line.rstrip()})
-        elif line.startswith("-"):
-            diff_lines.append({"type": "del", "text": line.rstrip()})
-        else:
-            diff_lines.append({"type": "ctx", "text": line.rstrip()})
-    
+
+    # 旧データ（ブロック情報なし）や取得失敗時は、テキストの各行から復元する
+    if new_blocks is None:
+        new_blocks = [("p", l) for l in new_text.splitlines() if l.strip()]
+    if old_blocks is None:
+        old_blocks = [("p", l) for l in old_text.splitlines() if l.strip()]
+
+    lines = build_diff_lines(old_blocks, new_blocks)
+    segs, groups = build_view(lines, page_id)
+
     return {
         "url": url,
         "status": "changed",
-        "diff_lines": diff_lines,
+        "segs": segs,
+        "groups": groups,
         "old_lines": len(old_lines),
         "new_lines": len(new_lines),
-        "added": sum(1 for d in diff_lines if d["type"] == "add"),
-        "deleted": sum(1 for d in diff_lines if d["type"] == "del"),
+        "added": sum(1 for x in lines if x["kind"] == "add"),
+        "deleted": sum(1 for x in lines if x["kind"] == "del"),
+        "modified": sum(1 for x in lines if x["kind"] == "mod"),
     }
 
 # ── BFS クロール ──────────────────────────────────────────
@@ -238,12 +407,15 @@ def crawl(config, config_path="config.json"):
             })
             continue
 
-        new_text = extract_text(html)
+        new_blocks = extract_blocks(html)
+        new_text = "\n".join(t for _, t in new_blocks)   # = extract_text(html)
         old_text = load_snapshot(url, snapshot_dir)
-        diff_result = compute_diff(old_text, new_text, url)
+        old_blocks = load_blocks(url, snapshot_dir, old_text) if old_text is not None else None
+        diff_result = compute_diff(old_text, new_text, url, old_blocks, new_blocks, page_id=f"p{len(results)}")
         diff_result["referrer"] = referrer or start_url
         results.append(diff_result)
         save_snapshot(url, new_text, snapshot_dir)
+        save_blocks(url, new_blocks, snapshot_dir)
 
         # 深さ制限内ならリンクを追加（リファラとして現在URLを渡す）
         if depth < max_depth:
