@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>サイト変更レポート 2026年12月24日 13:06:00(JST)</title>
+<script>
+/* 描画前に配色を決める: 保存した選択 > 端末の設定 */
+(function () {
+  var KEY = 'wcm-theme';
+  var root = document.documentElement;
+  var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
+  function saved() {
+    var v = null;
+    try { v = localStorage.getItem(KEY); } catch (e) {}
+    return v === 'light' || v === 'dark' ? v : null;
+  }
+  function system() { return mq && mq.matches ? 'light' : 'dark'; }
+  root.setAttribute('data-theme', saved() || system());
+  /* 一度も選んでいない間は、端末の設定変更に追従する */
+  function follow() { if (!saved()) root.setAttribute('data-theme', system()); }
+  if (mq) {
+    if (mq.addEventListener) mq.addEventListener('change', follow);
+    else if (mq.addListener) mq.addListener(follow);
+  }
+  window.wcmSetTheme = function (t) {
+    if (t !== 'light' && t !== 'dark') return;
+    root.setAttribute('data-theme', t);
+    try { localStorage.setItem(KEY, t); } catch (e) {}
+  };
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root, :root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0E1218; --nav: #0A0E13; --nav-line: #232C37;
+  --surface: #151B23; --sunken: #11161D; --meta: #1B232D;
+  --border: #2A3441; --line: #232C37;
+  --ink: #E8EEF5; --ink2: #B5C2D1; --muted: #9AA8B8; --icon: #7B8A9C;
+  --accent: #5BC0FF; --on-accent: #08121C; --seg-on: #1B2A3B;
+  --chip-on: #10283D; --chip-on-ink: #E3F2FF; --chip-off-line: #3A4756; --chip-box: #7B8A9C;
+  --ch-bg: #3A2A07; --ch-ink: #FFC657;
+  --nw-bg: #0F2A4A; --nw-ink: #8CC4FF;
+  --e404-bg: #3A2410; --e404-ink: #FFB27A;
+  --err-bg: #4A1717; --err-ink: #FFA3A3;
+  --ok-bg: #10301F; --ok-ink: #7FDCA0;
+  --unk-bg: #263040; --unk-ink: #B5C2D1;
+  --add-bg: #10321F; --add-ink: #C8F6D8; --add-sign: #5FD68A;
+  --del-bg: #3A161B; --del-ink: #FFC9CF; --del-sign: #FF8A96;
+  --ctx: #D5DEE8; --url: #C3CFDC;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #F3F5F8; --nav: #FFFFFF; --nav-line: #DDE3EA;
+  --surface: #FFFFFF; --sunken: #FBFCFD; --meta: #EEF2F7;
+  --border: #DDE3EA; --line: #E7EBF0;
+  --ink: #121C27; --ink2: #3F4C5A; --muted: #4F5E6E; --icon: #6B7B8C;
+  --accent: #1D4ED8; --on-accent: #FFFFFF; --seg-on: #E6EDFD;
+  --chip-on: #E6EDFD; --chip-on-ink: #14308C; --chip-off-line: #C5CEDA; --chip-box: #8696A8;
+  --ch-bg: #FFF0D1; --ch-ink: #7A4300;
+  --nw-bg: #E0ECFF; --nw-ink: #123E8F;
+  --e404-bg: #FFEDD5; --e404-ink: #9A3412;
+  --err-bg: #FDE3E3; --err-ink: #8A1C1C;
+  --ok-bg: #E4F3EA; --ok-ink: #14532D;
+  --unk-bg: #E9EDF2; --unk-ink: #3F4C5A;
+  --add-bg: #D9F2E0; --add-ink: #0F3D22; --add-sign: #14532D;
+  --del-bg: #FBE0E0; --del-ink: #7A1B1B; --del-sign: #A12020;
+  --ctx: #1F2B38; --url: #1F2B38;
+}
+/* JavaScript が使えない場合のみ、端末の設定に合わせる */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    color-scheme: light;
+    --bg: #F3F5F8; --nav: #FFFFFF; --nav-line: #DDE3EA;
+    --surface: #FFFFFF; --sunken: #FBFCFD; --meta: #EEF2F7;
+    --border: #DDE3EA; --line: #E7EBF0;
+    --ink: #121C27; --ink2: #3F4C5A; --muted: #4F5E6E; --icon: #6B7B8C;
+    --accent: #1D4ED8; --on-accent: #FFFFFF; --seg-on: #E6EDFD;
+    --chip-on: #E6EDFD; --chip-on-ink: #14308C; --chip-off-line: #C5CEDA; --chip-box: #8696A8;
+    --ch-bg: #FFF0D1; --ch-ink: #7A4300;
+    --nw-bg: #E0ECFF; --nw-ink: #123E8F;
+    --e404-bg: #FFEDD5; --e404-ink: #9A3412;
+    --err-bg: #FDE3E3; --err-ink: #8A1C1C;
+    --ok-bg: #E4F3EA; --ok-ink: #14532D;
+    --unk-bg: #E9EDF2; --unk-ink: #3F4C5A;
+    --add-bg: #D9F2E0; --add-ink: #0F3D22; --add-sign: #14532D;
+    --del-bg: #FBE0E0; --del-ink: #7A1B1B; --del-sign: #A12020;
+    --ctx: #1F2B38; --url: #1F2B38;
+  }
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: "IBM Plex Sans JP", "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", Meiryo, system-ui, sans-serif;
+  font-size: 15px; line-height: 1.6;
+  --mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, "BIZ UDGothic", "MS Gothic", monospace;
+}
+a { color: inherit; text-decoration: none; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.nav { background: var(--nav); border-bottom: 1px solid var(--nav-line); }
+.nav-inner {
+  max-width: 1040px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 32px); min-height: 60px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 16px;
+}
+.brand { display: flex; align-items: center; gap: 10px; min-height: 60px; }
+.logo {
+  width: 30px; height: 30px; border-radius: 8px; background: var(--accent); color: var(--on-accent);
+  display: flex; align-items: center; justify-content: center;
+}
+.brand-name { font-size: 16px; font-weight: 700; }
+.brand-sub { font-size: 13px; color: var(--muted); }
+.seg { display: inline-flex; gap: 2px; padding: 2px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+.seg button {
+  display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px;
+  border: 1.5px solid transparent; border-radius: 8px; background: transparent; color: var(--muted); cursor: pointer;
+}
+.seg button[aria-pressed="true"] { background: var(--seg-on); color: var(--ink); border-color: var(--accent); }
+
+.wrap {
+  max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px;
+  padding: clamp(12px, 4vw, 40px) clamp(16px, 4vw, 32px) 64px;
+}
+h1 { margin: 0; font-size: clamp(22px, 5vw, 26px); line-height: 1.3; font-weight: 700; }
+h2 { margin: 0; font-size: 18px; line-height: 1.3; font-weight: 700; }
+.sub { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
+
+.badge {
+  display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px;
+  border-radius: 6px; font-size: 13px; font-weight: 700; white-space: nowrap;
+}
+.b-changed  { background: var(--ch-bg);   color: var(--ch-ink); }
+.b-new      { background: var(--nw-bg);   color: var(--nw-ink); }
+.b-error404 { background: var(--e404-bg); color: var(--e404-ink); }
+.b-error    { background: var(--err-bg);  color: var(--err-ink); }
+.b-ok       { background: var(--ok-bg);   color: var(--ok-ink); }
+.b-unknown  { background: var(--unk-bg);  color: var(--unk-ink); }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+.back { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; min-height: 44px; color: var(--accent); font-size: 14px; font-weight: 700; }
+.stack { display: flex; flex-direction: column; gap: 12px; }
+.meta { padding: 14px 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 14px 24px; }
+.k { font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: 0.08em; }
+.v { margin-top: 2px; font-family: var(--mono); font-size: 14px; overflow-wrap: anywhere; }
+.v a { color: var(--accent); text-decoration: underline; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 12px; }
+.stat { padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.num { font-family: var(--mono); font-size: 28px; line-height: 1.1; font-weight: 500; }
+.num small { margin-left: 4px; font-family: inherit; font-size: 13px; color: var(--muted); }
+.page { overflow: hidden; }
+.page-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 12px 16px; }
+.page-url { flex: 1 1 240px; min-width: 0; margin: 0; font-family: var(--mono); font-size: 14px; line-height: 1.5; font-weight: 500; overflow-wrap: anywhere; }
+.page-url a:hover { text-decoration: underline; }
+.page-stats { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+.page-stats .p { color: var(--add-sign); font-weight: 700; }
+.page-stats .m { color: var(--del-sign); font-weight: 700; }
+.note { padding: 12px 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: start; }
+.side { display: none; }
+.side-in { position: sticky; top: 16px; display: flex; flex-direction: column; gap: 8px; }
+.side-h { font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: 0.08em; }
+.jl { display: flex; align-items: baseline; gap: 8px; min-height: 44px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--ink); font-size: 14px; text-align: left; cursor: pointer; width: 100%; font-family: inherit; }
+.jl:hover { background: var(--meta); }
+.jl .sn { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink2); }
+.k-add { color: var(--add-sign); font-weight: 700; white-space: nowrap; }
+.k-del { color: var(--del-sign); font-weight: 700; white-space: nowrap; }
+.k-mod { color: var(--ch-ink); font-weight: 700; white-space: nowrap; }
+.tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.btn { min-height: 44px; padding: 0 16px; border: 1px solid var(--chip-off-line); border-radius: 999px; background: transparent; color: var(--ink); font: inherit; font-size: 14px; cursor: pointer; }
+.btn:hover { background: var(--meta); }
+.paper { border-top: 1px solid var(--line); background: #fff; color: #222; padding: 16px clamp(12px, 3vw, 28px); font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif; font-size: 15px; line-height: 1.9; overflow-wrap: anywhere; }
+.paper p, .paper h3 { margin: 0 0 4px; }
+.paper h3 { font-size: 16px; font-weight: 700; line-height: 1.6; }
+.paper .li::before { content: "・"; }
+.paper .b { font-weight: 700; }
+.paper ins { background: #BFEACB; color: #0F3D22; text-decoration: underline; text-decoration-color: #14532D; }
+.paper del { background: #F8CFCF; color: #7A1B1B; }
+.chg { margin: 10px 0; padding: 6px 0; scroll-margin: 80px 0 120px; border-radius: 4px; }
+.chg.cur { outline: 3px solid #1D4ED8; outline-offset: 3px; }
+.chg-tags { display: flex; gap: 6px; margin-bottom: 4px; }
+.tg { display: inline-block; padding: 1px 10px; border-radius: 999px; color: #fff; font: 700 12px/1.6 "IBM Plex Sans JP", system-ui, sans-serif; }
+.tg-add { background: #14532D; } .tg-del { background: #A12020; } .tg-mod { background: #7A4300; }
+.ln-add, .ln-del, .ln-mod { padding: 4px 12px; margin: 2px 0; border-radius: 2px; border-left: 4px solid; }
+.ln-add { background: #D9F2E0; border-color: #14532D; }
+.ln-del { background: #FBE0E0; border-color: #A12020; color: #7A1B1B; }
+.ln-del p, .ln-del h3 { text-decoration: line-through; text-decoration-color: #A12020; }
+.ln-mod { background: #FFF6E0; border-color: #7A4300; }
+.same-fold { margin: 8px 0; }
+.same-fold summary { list-style: none; display: flex; align-items: center; justify-content: center; min-height: 44px; border: 1px dashed #98A4B3; border-radius: 6px; background: #F1F3F6; color: #3F4C5A; font: 14px "IBM Plex Sans JP", system-ui, sans-serif; cursor: pointer; }
+.same-fold summary::-webkit-details-marker { display: none; }
+.same-fold[open] summary { margin-bottom: 8px; }
+.jump { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; display: flex; align-items: center; gap: 10px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: var(--nav); border-top: 1px solid var(--nav-line); }
+.jump .nv { flex: 0 0 48px; height: 48px; border: 1px solid var(--chip-off-line); border-radius: 10px; background: var(--surface); color: var(--ink); font-size: 18px; cursor: pointer; }
+.jump .mid { flex: 1; min-width: 0; text-align: center; font-size: 13px; line-height: 1.5; }
+.jump .mid b { font-size: 14px; }
+.jump .mid span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink2); }
+@media (min-width: 960px) {
+  .layout { grid-template-columns: minmax(0, 1fr) 260px; }
+  .side { display: block; }
+  .jump { display: none; }
+}
+@media (max-width: 959px) { .wrap { padding-bottom: 104px; } }
+.fold { overflow: hidden; }
+.fold summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 0 16px; cursor: pointer; }
+.fold summary::-webkit-details-marker { display: none; }
+.fold-title { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.fold-note { font-size: 14px; color: var(--ink2); }
+.chev { flex: 0 0 auto; color: var(--icon); transition: transform 0.15s; }
+.fold[open] .chev { transform: rotate(180deg); }
+.urls { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+.urls > * { padding: 12px 16px; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 13px; color: var(--url); overflow-wrap: anywhere; }
+.urls a:hover { text-decoration: underline; }
+
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="メイン">
+  <div class="nav-inner">
+    <div class="brand">
+      <span class="logo"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
+      <span class="brand-name">WebCrawler</span>
+      <span class="brand-sub">Monitor</span>
+    </div>
+    <div class="seg" role="group" aria-label="配色の切り替え">
+      <button type="button" data-set-theme="dark" aria-label="ダーク配色" aria-pressed="false">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      </button>
+      <button type="button" data-set-theme="light" aria-label="ライト配色" aria-pressed="false">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+<main class="wrap">
+
+<div>
+  <a class="back" href="index.html">
+    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg>
+    レポート一覧に戻る
+  </a>
+  <h1>サイト変更レポート</h1>
+</div>
+
+<section class="card meta" aria-label="実行情報">
+  <div>
+    <div class="k">生成日時</div>
+    <div class="v">2026年12月24日 13:06:00(JST)</div>
+  </div>
+  <div>
+    <div class="k">起点URL</div>
+    <div class="v"><a href="https://harada-sake.jp/j%20wine.html">https://harada-sake.jp/j%20wine.html</a></div>
+  </div>
+</section>
+
+<section class="stats" aria-label="結果の集計">
+  <div class="card stat"><span class="badge b-changed"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>変更</span><span class="num">4<small>件</small></span></div>
+  
+  
+  
+  <div class="card stat"><span class="badge b-ok"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>変更なし</span><span class="num">168<small>件</small></span></div>
+</section>
+
+
+
+
+<section class="layout" aria-label="変更・新規ページ">
+  <div class="stack" style="min-width:0">
+    <h2>変更・新規ページ</h2>
+    
+    <div class="tools">
+      <button type="button" class="btn" id="toggle-same" aria-pressed="false">変更のない部分もすべて表示</button>
+      <span class="sub" style="margin:0">変更箇所 6 件</span>
+    </div>
+    
+    
+    <article class="card page">
+      <div class="page-head">
+        <span class="badge b-changed"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>変更</span>
+        <h3 class="page-url"><a href="https://harada-sake.jp/harbiose.html" target="_blank" rel="noopener">https://harada-sake.jp/harbiose.html</a></h3>
+        
+        <span class="page-stats"><span class="p">＋1</span> / <span class="m">−0</span> / <span class="k-mod">～0</span> 行</span>
+        
+      </div>
+      
+      <div class="paper" role="region" aria-label="変更後のページ（変更箇所つき）" tabindex="0">
+        <details class="same-fold"><summary>変更のない 77 行を表示</summary><p class="  ">ドメーヌ・アルビオーズ/フィールドオブドリームス</p><h3 class="  ">はらだ商店ご利用方法</h3><p class=" li ">原田商店について</p><p class=" li ">お問い合わせ・ご注文方法</p><p class=" li ">送料</p><p class=" li ">プライバシー・ポリシー</p><p class=" li ">イベント</p><h3 class="  ">ドメーヌ・アルビオーズ　　　　北海道仁木町旭台</h3><h3 class="  ">BONBORI　2025（白）ケルナー</h3><p class="  ">収穫した翌日にホールパンチプレス。ステンレスタンクにて野生酵母で発酵、熟成。</p><p class="  ">リンゴや洋ナシを思わせる果実香に、みかんや柚子などの和柑橘を思わせる爽やかなニュアンス。</p><p class="  ">アルコール：12.5％</p><p class="  ">品種：ケルナー（自社農園産　減農薬栽培）</p><p class="  ">生産本数：約2400本</p><p class="  ">price：4290円/750ml</p><h3 class="  ">TAMAYUKII　pinot noir　2025（赤）</h3><p class="  ">除梗した後にプラスチックタンにて野生酵母で発酵。発酵終了後大樽にで10ヵ月熟成。</p><p class="  ">甘酸っぱいベリーを思わせるチャーミングな香りとみずみずしい果実味。</p><p class="  ">アルコール：12.0％</p><p class="  ">品種：ピノノワール（自社農園産　減農薬栽培）</p><p class="  ">生産本数：約1000本</p><p class="  ">price：5500円/750ml</p><h3 class="  ">BONBORI　ペティアン　2024（白微泡）</h3><p class="  ">初めてのペティアンにも挑戦しました。収穫のタイミングが遅れ灰カビが多く入ったロットでしたが、残糖もほぼなくドライで、BONBORIらしさのある発泡性のワインに仕上がりました。</p><p class="  ">収穫した翌日にダイレクトプレス、ステンレスタンクにて野生酵母で発酵。発酵中に瓶詰めを行ったビン内1次発酵のペティアンです。</p><p class="  ">ライム、グレープフルーツのような柑橘の香りとキレのある酸が心地よい辛口の微発泡ワインです。</p><p class="  ">アルコール：12.5％</p><p class="  ">品種：ケルナー100％（自社農園産　減農薬栽培）</p><p class="  ">生産本数：約800本</p><p class="  ">price：4290円/750ml</p><p class="  ">（完売しました）</p><h3 class="  ">フィールドオブドリームス　　　北海道余市町登町</h3><h3 class="  ">AMAMITSUKI　2025（白）</h3><p class="  ">ミュラートゥルガウはホールパンチプレス。</p><p class="  ">ソーヴィニヨンブランは樽醗酵・樽熟成し、ビン詰め前にブレンドしました。</p><p class="  ">りんごやグレープフルーツを思わせるような爽やかな香りであり、魚介料理と相性が抜群です。</p><p class="  ">品種：ミュラートゥルガウ65％、ソーヴィニヨンブラン35％</p><p class="  ">アルコール：11.0％</p><p class="  ">醸造場所：ドメーヌ・アルビオーズ</p><p class="  ">生産本数：約2000本</p><p class="  ">price：4290円 /750ml</p><h3 class="  ">MIYUI　2025（白）</h3><p class="  ">収穫後、1日置きホールバンチプレス。</p><p class="  ">樽発酵を2週間を行い、その後澱引きをせずに9ヶ月間樽熟成し瓶詰め。</p><p class="  ">白桃やネクタリンを思わせるような豊かな果実味。</p><p class="  ">数年の熟成により変化が楽しめる1本です。</p><p class="  ">品種：シャルドネ100％</p><p class="  ">アルコール：11.0％</p><p class="  ">醸造場所：ドメーヌ・アルビオーズ</p><p class="  ">生産本数：約550本</p><p class="  ">price：5500円 /750ml</p><p class="  ">（1月開催の試飲会後に販売予定）</p><h3 class="  ">YOICHI ROSE　2025（赤）</h3><p class="  ">それぞれの品種をホールバンチプレス後ステンレスタンクにて熟成。</p><p class="  ">瓶詰め前にブレンドを行い、色付けの為にツヴァイをブレンド。</p><p class="  ">ベリー系のキャンディを思わせる甘やかな香りに、アセロラやチェリーのニュアンスが重なります。</p><p class="  ">品種：ケルナー60％、ツヴァイゲルト20％、ソーヴィニヨンブラン20％</p><p class="  ">アルコール：12.0％</p><p class="  ">醸造場所：ドメーヌ・アルビオーズ</p><p class="  ">生産本数：約1450本</p><p class="  ">price：4950円/750ml</p><h3 class="  ">MATSUYOI　2025（赤）</h3><p class="  ">ブドウを除梗後、プラスチックタンクにて発酵。</p><p class="  ">その後、大樽（500L）にて10ヶ月熟成。</p><p class="  ">ピノ・ノワールならではの繊細な香りに、フレンチオーク樽由来の芳醇なニュアンスが重なります。</p><p class="  ">品種：ピノノワール100％</p><p class="  ">アルコール：12.5％</p><p class="  ">醸造場所：ドメーヌ・アルビオーズ</p><p class="  ">生産本数：約700本</p><p class="  ">price：5500円/750ml</p><p class="  ">（1月開催の試飲会後に販売予定）</p><h3 class="  ">YOICHI Passetoutgrain　2025（赤）</h3><p class="  ">ピノノワール、ツヴァイゲルトをそれぞれ除梗後、別タンクにて野生酵母発酵。</p><p class="  ">ピノは大樽、ツヴァイは中樽にて熟成。瓶詰め前にブレンドを行い瓶詰め。</p><p class="  ">カシスを中心とした黒い果実の香りに、熟した梅を思わせる上品な酸味が重なります。</p><p class="  ">品種：ピノノワール70％、ツヴァイゲルト30％</p><p class="  ">アルコール：12.0％</p>
+        </details><p class="  ">醸造場所：ドメーヌ・アルビオーズ</p><p class="  ">生産本数：約1000本</p><p class="  ">price：5500円/750ml</p>
+        <div class="chg" id="p7-1" data-kind="add" data-label="追加" data-snip="（完売しました）">
+          <div class="chg-tags"><span class="tg tg-add">追加</span></div>
+          <p class="ln-add  ">（完売しました）</p>
+        </div><p class=" li ">HOME</p><p class=" li ">フェイスブック</p><p class=" li ">はらだ商店について</p>
+        <details class="same-fold"><summary>変更のない 5 行を表示</summary><p class=" li ">インスタグラム</p><p class=" li ">お問い合わせ・発注</p><p class=" li ">イベント</p><p class=" li ">送料</p><p class=" li ">プライバシー・ポリシー</p>
+        </details>
+      </div>
+      
+    </article>
+    
+    <article class="card page">
+      <div class="page-head">
+        <span class="badge b-changed"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>変更</span>
+        <h3 class="page-url"><a href="https://harada-sake.jp/index.html" target="_blank" rel="noopener">https://harada-sake.jp/index.html</a></h3>
+        
+        <span class="page-stats"><span class="p">＋3</span> / <span class="m">−3</span> / <span class="k-mod">～0</span> 行</span>
+        
+      </div>
+      
+      <div class="paper" role="region" aria-label="変更後のページ（変更箇所つき）" tabindex="0">
+        <details class="same-fold"><summary>変更のない 21 行を表示</summary><p class="  ">北海道の地酒　はらだ商店</p><h3 class="  ">はらだ商店ご利用方法</h3><p class=" li ">原田商店について</p><p class=" li ">お問い合わせ・ご注文方法</p><p class=" li ">送料</p><p class=" li ">プライバシー・ポリシー</p><p class=" li ">イベント</p><h3 class="  ">未成年者への 酒類の販売はしていません。</h3><h3 class="  ">ストップ！　未成年者の飲酒、飲酒運転！</h3><p class="  ">はらだ商店では未成年者、20歳未満の方へ酒類の販売はしていません。</p><p class="  ">「未成年者飲酒禁止法」により、未成年者に飲酒を進めたものには科料、販売や提供をした販売業者には50万円以下の罰金が課されます。</p><p class="  ">ご注文の商品を販売時に年齢確認をさせて頂き、未成年である場合は販売をお断りいたしますのでご協力をお願いします。</p><h3 class="  ">造り手の顔が見える、安心安全なお酒をご提案いたします。</h3><p class="  ">北海道の玄関、新千歳空港から車で約20分、はらだ商店は恵庭市の酒販売店です。</p><p class="  ">家族経営（ひと　3名、猫　4匹）の小規模な店ですが、小さな店ならではの、こだわりの地酒、本格焼酎、日本ワイン、自然派ワインなどを取り扱い＆販売しています。</p><p class="  ">はらだ商店では未成年者、20歳未満の方へ酒類の販売はしていません。</p><p class="  ">飲んで楽しい、飲んで美味しい、普段着のお酒やとっておきのお酒。はらだ商店のお酒たちは生産者から直接取引のお酒ばかりではありません。</p><p class="  ">一般流通しているお酒も多々ありますが、価格は生産者の希望価格に準じている安心価格です。</p><h3 class="  ">猫店長は12歳の姉妹、家族になり11年になりました。</h3><p class="  ">私たちが里親になり、この子たち、ちょことみんとが白老から原田商店に来て2026年の8月で11年になりました。店内を走り抜けたり、天井の梁に登ったり、人見知りをするのでお客様の顔を見て逃げるかもしれません。気分を悪くしないでくださいね、臆病なんです。</p><p class="  ">勤務時間がマチマチ、気分次第、そしてよく寝ています。近頃はお客様の声につられて、店番にやってきます。新人の茶トラ、ホク♂（9歳?）が家族になり、そして町内のノラ猫だった黒猫のノアール♀（6歳？）が仲間入り。</p>
+        </details><p class="  ">いちだんとにぎやかになっています。</p><p class="  ">毎月の試飲会には、猫店長のちょこと、ホク改め虎吉が接待に出向きますので楽しみにしてくださいね！</p><h3 class="  ">お知らせ</h3>
+        <div class="chg" id="p9-1" data-kind="add" data-label="追加" data-snip="2026.12/24">
+          <div class="chg-tags"><span class="tg tg-add">追加</span></div>
+          <p class="ln-add  ">2026.12/24</p>
+          <p class="ln-add  ">入荷</p>
+          <p class="ln-add  ">北海道札幌市の生産者　さっぽろ藤野ワイナリーさんから入荷、ページを更新しました。</p>
+        </div><p class="  ">2026.12/19</p><p class="  ">入荷</p><p class="  ">長野県塩尻市の生産者　いにしぇの里葡萄酒さんから入荷、ページを更新しました。</p>
+        <details class="same-fold"><summary>変更のない 28 行を表示</summary><p class="  ">2026.12/19</p><p class="  ">おしらせ</p><p class="  ">青森県八戸市の蔵元　八戸酒造さんのページを更新しました。</p><p class="  ">2026.12/19</p><p class="  ">おしらせ</p><p class="  ">北海道帯広市の蔵元　上川十勝　碧雲蔵さんのページを更新しました。</p><p class="  ">2026.12/19</p><p class="  ">おしらせ</p><p class="  ">北海道帯広市の蔵元　上川十勝　碧雲蔵さんのページを更新しました。</p><p class="  ">2026.12/19</p><p class="  ">入荷</p><p class="  ">岐阜県養老町の蔵元　玉泉堂酒造さんから「醴泉　純吟飛騨誉　初しぼり生」が入荷、ページを更新しました。</p><p class="  ">2026.12/17</p><p class="  ">入荷</p><p class="  ">北海道余市町の生産者　ドメーヌ　ミズキ・ナカイさんからワインが入荷、ページを更新しました。</p><p class="  ">2026.12/9</p><p class="  ">入荷</p><p class="  ">長野県東御市のワイナリー　カーヴ・ハタノさんからワインが入荷、ページを更新しました。</p><p class="  ">2026.12/8</p><p class="  ">おしらせ</p><p class="  ">北海道余市町の生産者　ラン・セッカさんのページを更新しました。</p><p class="  ">2026.12/7</p><p class="  ">入荷</p><p class="  ">長野県小諸市のワイナリー　テールドシエルさんからワインが入荷、ページを更新しました。</p><p class="  ">2026.12/3</p><p class="  ">入荷</p><p class="  ">北海道三笠市の生産者　タキザワワイナリーさんからワインが入荷、ページを更新しました。</p><p class="  ">/dd&gt;</p>
+        </details><p class="  ">2026.12/3</p><p class="  ">入荷</p><p class="  ">北海道余市町のブドウ生産者　森羅郷さんからワインが入荷、ページを更新しました。</p>
+        <div class="chg" id="p9-2" data-kind="del" data-label="削除" data-snip="2026.12/1">
+          <div class="chg-tags"><span class="tg tg-del">削除</span></div>
+          <p class="ln-del  ">2026.12/1</p>
+          <p class="ln-del  ">入荷</p>
+          <p class="ln-del  ">北海道余市町の生産者　フィールドオブドリームスワイナリーさんからワインが入荷、ページを更新しました。</p>
+        </div><h3 class="  ">営業日・イベントカレンダー</h3><p class="  ">2026年12月</p><p class="  ">日</p>
+        <details class="same-fold"><summary>変更のない 88 行を表示</summary><p class="  ">月</p><p class="  ">火</p><p class="  ">水</p><p class="  ">木</p><p class="  ">金</p><p class="  ">土</p><p class="  ">1</p><p class="  ">2</p><p class="  ">3</p><p class="  ">4</p><p class="  ">5</p><p class="  ">6</p><p class="  ">7</p><p class="  ">8</p><p class="  ">9</p><p class="  ">10</p><p class="  ">11</p><p class="  ">12</p><p class="  ">13</p><p class="  ">14</p><p class="  ">15</p><p class="  ">16</p><p class="  ">17</p><p class="  ">18</p><p class="  ">19</p><p class="  ">20</p><p class="  ">21</p><p class="  ">22</p><p class="  ">23</p><p class="  ">24</p><p class="  ">25</p><p class="  ">26</p><p class="  ">27</p><p class="  ">28</p><p class="  ">29</p><p class="  ">30</p><p class="  ">31</p><p class="  ">2027年1月</p><p class="  ">日</p><p class="  ">月</p><p class="  ">火</p><p class="  ">水</p><p class="  ">木</p><p class="  ">金</p><p class="  ">土</p><p class="  ">1</p><p class="  ">2</p><p class="  ">3</p><p class="  ">4</p><p class="  ">5</p><p class="  ">6</p><p class="  ">7</p><p class="  ">8</p><p class="  ">9</p><p class="  ">10</p><p class="  ">11</p><p class="  ">12</p><p class="  ">13</p><p class="  ">14</p><p class="  ">15</p><p class="  ">16</p><p class="  ">17</p><p class="  ">18</p><p class="  ">19</p><p class="  ">20</p><p class="  ">21</p><p class="  ">22</p><p class="  ">23</p><p class="  ">24</p><p class="  ">25</p><p class="  ">26</p><p class="  ">27</p><p class="  ">28</p><p class="  ">29</p><p class="  ">30</p><p class="  ">31</p><p class="  ">定休日</p><p class="  ">試飲会</p><p class="  ">ワイン会・地酒会</p><h3 class="  ">公式フェイスブック＆インスタ</h3><p class=" li ">HOME</p><p class=" li ">フェイスブック</p><p class=" li ">はらだ商店について</p><p class=" li ">インスタグラム</p><p class=" li ">お問い合わせ・発注</p><p class=" li ">イベント</p><p class=" li ">送料</p><p class=" li ">プライバシー・ポリシー</p>
+        </details>
+      </div>
+      
+    </article>
+    
+    <article class="card page">
+      <div class="page-head">
+        <span class="badge b-changed"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>変更</span>
+        <h3 class="page-url"><a href="https://harada-sake.jp/fujino.html" target="_blank" rel="noopener">https://harada-sake.jp/fujino.html</a></h3>
+        
+        <span class="page-stats"><span class="p">＋9</span> / <span class="m">−8</span> / <span class="k-mod">～0</span> 行</span>
+        
+      </div>
+      
+      <div class="paper" role="region" aria-label="変更後のページ（変更箇所つき）" tabindex="0">
+        <details class="same-fold"><summary>変更のない 5 行を表示</summary><p class="  ">藤野ワイナリー</p><h3 class="  ">はらだ商店ご利用方法</h3><p class=" li ">原田商店について</p><p class=" li ">お問い合わせ・ご注文方法</p><p class=" li ">送料</p>
+        </details><p class=" li ">プライバシー・ポリシー</p><p class=" li ">イベント</p><h3 class="  ">藤野ワイナリー　　Fujino Winery　　　北海道札幌市</h3>
+        <div class="chg" id="p63-1" data-kind="add" data-label="追加" data-snip="NAIGARA Hasegawa Vineyar">
+          <div class="chg-tags"><span class="tg tg-add">追加</span></div>
+          <h3 class="ln-add  ">NAIGARA Hasegawa Vineyard　2026（白微泡）</h3>
+          <p class="ln-add  ">北海道余市町登町の「Hasegawa vineyard」で丁寧に栽培された9年目のナイアガラをそのまま優しくプレス。</p>
+          <p class="ln-add  ">一晩静置後、オリ引きし発酵管理を進め（一部でマセラシオンカルボニック）、瓶詰め後にビン内2次発酵させています。</p>
+          <p class="ln-add  ">ご注意してください。抜栓すると、勢いのある泡が立ちます。</p>
+          <p class="ln-add  ">黄金色の色調に、きめ細かな泡、白桃やパイナップル、マスカットのような瑞々しい香りが広がり、ほのかにハッカのような清涼感も感じられます。</p>
+          <p class="ln-add  ">口に含むと繊細で活き活きとした発泡感、和柑橘のような果実味と伸びやかな酸、程よい苦みが広がりスッキリとした余韻をもたらします。</p>
+          <p class="ln-add  ">品種：北海道余市町登町　Hasegawa vineyard産　ナイアガラ</p>
+          <p class="ln-add  ">アルコール：7.5%</p>
+          <p class="ln-add  ">price：2300円/750ML</p>
+        </div><h3 class="  ">デラウェア　スパークリング　2025（オレ微泡）</h3><p class="  ">北海道余市町登町の「大島農場」産のデラウェア種を100%使用。</p><p class="  ">長年、生食用として丁寧に栽培されたデラウェアを一粒一粒、手作業で丁寧に除梗し粒のまま、野生酵母の力で醸し（マセラシオンカルボニック）抽出を見守りました。</p>
+        <details class="same-fold"><summary>変更のない 55 行を表示</summary><p class="  ">サーモンピンクの柔らかな色調に、黄桃やマンゴーのような熟れた果実香が広がり、瑞々しいイチゴやハッカのような清涼感もほのかに感じられます。</p><p class="  ">ふくよかな泡と共に、やさしい酸と果皮やオリ由来のほろ苦さが広がり、旨みやコクが滋味深くじんわりとした心地良い余韻をもたらします。</p><p class="  ">品種：北海道余市町登町　大島農場産　デラウェア（樹齢25年以上）</p><p class="  ">アルコール：11.5%</p><p class="  ">price：3400円/750ML</p><h3 class="  ">KOHARU　2025（ロゼ）</h3><p class="  ">藤野ワイナリー創業当初から造られてきた辛口ロゼワインの「KOHARU」。</p><p class="  ">毎年その年のブドウから最適なブレンドを求めながら造られてきました。</p><p class="  ">今年は七飯町、余市町、藤野自社圃場の生食用のブドウのみを使用しよりライトな飲み口のロゼワインとなっています。</p><p class="  ">鮮やかなルビー色に、イチゴドロップスや白桃のような瑞々しくも甘い香りが広がり、薄荷のような清涼感も微かに感じられます。</p><p class="  ">プチプチとした舌触りと軽やかな口当たり、ラズベリーやクランベリーのような果実味が広がり、伸びやかな酸と果皮由来のほろ苦さ、ほっこりとした旨味の余韻が感じられます。</p><p class="  ">微かな発泡感と軽快な飲み口、少し冷やして気兼ねなく飲み進められる可愛らしいロゼワインです。</p><p class="  ">耐圧瓶と王冠でボトリングを行っていますが、スパークリングワインではありません。</p><p class="  ">品種：キャンベルアーリー、ナイアガラ、デラウェア</p><p class="  ">アルコール：9.0度</p><p class="  ">price：2500円/750ML</p><p class="  ">（完売しました）</p><h3 class="  ">flower road　2023（ロゼ）</h3><p class="  ">バッカス（北海道三笠市達布産）ツヴァイゲルトレーベ（余市町登町産）を使用。</p><p class="  ">グラスに注ぐと、淡いローズピンクの色調に、瑞々しい白い花やカリンのような香りが広がり、小梅やハーブのような香りも感じられます。</p><p class="  ">きりりとした酸とともに、アプリコットや和柑橘の果皮のような味わい、微かな塩味とコクが広がり仄かにスパイス香のような余韻も感じられます。</p><p class="  ">品種：バッカス（三笠市達布産）、ツヴァイゲルト（余市町登）</p><p class="  ">アルコール：9.5度</p><p class="  ">price：2850円/750ML</p><h3 class="  ">ナカイ ソーヴィニョンブラン　2023（白）</h3><p class="  ">&#34;</p><p class="  ">余市町登町・中井農園さんにて大切に栽培されたソーヴィニヨンブラン種を100％使用しました。</p><p class="  ">10月中旬に収穫されたブドウを全房のまま優しく圧搾、一晩静置後オリ引きし、低温環境下でゆっくりと発酵を進めました。</p><p class="  ">微かに緑がかった淡い小麦色の色調から、清々しいハーブや青リンゴ、若草のようなグラッシー香が優しく香り、ほのかにベルガモットや和柑橘のような香りも感じられます。</p><p class="  ">爽やかで清涼感のある酸、カリンや文旦、柑橘の果皮のようなほろ苦さが広がり、ほどよいボリューム感とともに蜜のようなコクと苦みの余韻が柔らかく広がります。</p><p class="  ">品種：余市町登地区「中井農園」産ソーヴィニヨンブラン</p><p class="  ">瓶詰め本数：423本</p><p class="  ">アルコール：12.0度</p><p class="  ">price：3960円　/750ml</p><h3 class="  ">NAKAI pinot gris　2024（白）　ナカイ・ピノグリ</h3><p class="  ">余市町登町・中井農園さんにて大切に栽培されたピノグリ種を100％使用しました。</p><p class="  ">10月中旬に収穫されたブドウを全房のまま優しく圧搾、一晩静置後オリ引きし、低温環境下でゆっくりと発酵を進めました。</p><p class="  ">ステンレスバレルとステンレスタンクに移し発酵・熟成。自然なマロラティック発酵も行ってます。</p><p class="  ">約1年8か月の熟成管理の後オリ引きしビン詰め。</p><p class="  ">品種：余市町登地区「中井農園」産ピノグリ（樹齢6年目）</p><p class="  ">アルコール：10.5度</p><p class="  ">price：3960円　/750ml</p><h3 class="  ">NAKAI ケルナー　2024（白）</h3><p class="  ">余市町登町・中井農園さんにて大切に栽培されたケルナーを使用しています。</p><p class="  ">10月中旬に収穫されたブドウをそれぞれ全房のまま優しく圧搾、一晩静置後オリ引きし、低温環境下、野生酵母で長い時間をかけゆっくりと発酵させました。</p><p class="  ">ステンレスバレルとステンレスタンクに移し発酵・熟成。自然なマロラティック発酵も行ってます。約1年8か月の熟成管理の後オリ引きしビン詰め。</p><p class="  ">品種：余市町登地区「中井農園」産ケルナー種</p><p class="  ">アルコール：12.5度</p><p class="  ">price：3960円　/750ml</p><h3 class="  ">アッシジのフランシスコ　2023（赤）</h3><p class="  ">北海道厚沢部町鶉町の進藤貞一さんが丁寧に栽培されたヤマソーヴィニヨン種を100％使用。</p><p class="  ">深いガーネット色の色調に針葉樹や野ば、木苺やカシスのような赤系小果実実の香りが広がります。滑らかな口当たりから伸びやかな酸と苦み、ラズベリーやブルーベリー、小梅のような香りとほのかな塩味も感じられます。</p><p class="  ">根菜のようなほっこり感、仄かなスパイシー香と渋みが広がり優しい余韻をもたらします。</p><p class="  ">全房のまま軽く破砕後ステンレスタンクで野生酵母で発酵（マセラシオンカルボニック）、プレス後に古樽でマロラティック発酵及び約1年7か月の樽熟成。</p><p class="  ">ブドウ：ヤマソーヴィニヨン100％（北海道厚沢部町鶉町）</p>
+        </details><p class="  ">アルコール：9.5%</p><p class="  ">ビン詰本数：本</p><p class="  ">price：3740円／750ml</p>
+        <div class="chg" id="p63-2" data-kind="del" data-label="削除" data-snip="NAIGARA Hasegawa Vineyar">
+          <div class="chg-tags"><span class="tg tg-del">削除</span></div>
+          <h3 class="ln-del  ">NAIGARA Hasegawa Vineyard　2025（白微泡）</h3>
+          <p class="ln-del  ">北海道余市町登町の「Hasegawa vineyard」で丁寧に栽培された8年目のナイアガラをそのまま優しくプレス。一晩静置後、オリ引きし発酵管理を進め、瓶詰め後にビン内2次発酵させています。</p>
+          <p class="ln-del  ">柔らかな泡と共に、白桃やパイナップル、マスカットのような優しく甘い香りが広がり、ほのかにハッカのような清涼感も感じられます。</p>
+          <p class="ln-del  ">口に含むと繊細でクリーミーな泡と共に軽やかな酸、和柑橘のような果実味と程よい苦みが広がり、ほっこりとした旨味が心地よい余韻をもたらします。</p>
+          <p class="ln-del  ">品種：北海道余市町登町　Hasegawa vineyard産　ナイアガラ</p>
+          <p class="ln-del  ">アルコール：10.5%</p>
+          <p class="ln-del  ">price：2580円/750ML</p>
+          <p class="ln-del  ">（完売しました）</p>
+        </div><h3 class="  ">ｆシリーズ　flowing water　2023（白）</h3><p class="  ">北海道らしさは何かを追求していくワインがこの通称「fシリーズ」です。</p><p class="  ">北海道三笠市達布産のバッカス種と北海道余市町登町産のケルナー種を使用しました。</p>
+        <details class="same-fold"><summary>変更のない 14 行を表示</summary><p class="  ">全房で野生酵母発酵、低温管理、野生の乳酸菌によるマロラティック発酵を経てビン詰め後約11ヵ月熟成しています。</p><p class="  ">抜栓直後は硬い印象ですが程なく和らいでいきます。淡い小麦色の色調に瑞々しい白い花、八朔や文旦のような和柑橘の香りが広がり、ほのかに生姜やハーブのような青い香りも感じられます。キリリとした酸とレモンやグレープフルーツの果皮のような味わい、微かな塩味とハチミツの様なコクが広がり程よい苦みの余韻をもたらします。さらにビン熟成が進むとより味わいが深くまとまっていくでしょう。</p><p class="  ">品種：バッカス（三笠市達布産）、ケルナー（余市町登産）</p><p class="  ">生産本数：　　　　本</p><p class="  ">price：3410円/750ML</p><p class="  ">（完売しました）</p><p class=" li ">HOME</p><p class=" li ">フェイスブック</p><p class=" li ">はらだ商店について</p><p class=" li ">インスタグラム</p><p class=" li ">お問い合わせ・発注</p><p class=" li ">イベント</p><p class=" li ">送料</p><p class=" li ">プライバシー・ポリシー</p>
+        </details>
+      </div>
+      
+    </article>
+    
+    <article class="card page">
+      <div class="page-head">
+        <span class="badge b-changed"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>変更</span>
+        <h3 class="page-url"><a href="https://harada-sake.jp/turuyama.html" target="_blank" rel="noopener">https://harada-sake.jp/turuyama.html</a></h3>
+        
+        <span class="page-stats"><span class="p">＋1</span> / <span class="m">−0</span> / <span class="k-mod">～0</span> 行</span>
+        
+      </div>
+      
+      <div class="paper" role="region" aria-label="変更後のページ（変更箇所つき）" tabindex="0">
+        <details class="same-fold"><summary>変更のない 54 行を表示</summary><p class="  ">ツルヤマファーム　宇都宮ヴィンヤード</p><h3 class="  ">はらだ商店ご利用方法</h3><p class=" li ">原田商店について</p><p class=" li ">お問い合わせ・ご注文方法</p><p class=" li ">送料</p><p class=" li ">プライバシー・ポリシー</p><p class=" li ">イベント</p><h3 class="  ">ツルヤマファーム＆ヴィンヤード　　　　　　　北海道沼田町</h3><p class="  ">生産者：鶴山　甲晋</p><p class="  ">2018年よりワイン醸造用のブドウの植え付けを開始した、沼田町の農家です。</p><p class="  ">2024年現在2.0haの農地に6種類のワイン用ブドウ品種（区画Ａ　ピノノワール、シャルドネ、ツヴァイゲルト、ソーヴィニヨンブラン、区画Ｂ　ナイアガラ、メルローその他）を栽培しており、2026年予定の自社醸造所開設までは岩見沢市の「ワイン畑　浦本」にて委託醸造＆研修。</p><p class="  ">農園では北海道北空知地区のテロワールを最大限生かせるワイン造りを目指して醸造を目指しています。畑由来の野生酵母、樹脂製タンク、ステンレスタンク、古樽などを用いて醸造を行いフレッシュな果実味と生き生きとした酸が楽しめる、雪深い沼田町ならではのワインを生産していく方針です。</p><p class="  ">※春、気温の上昇と共に樹の周りに積もった雪が丸く解けることを「根明け（ねあけ）」と呼びます。</p><h3 class="  ">NEAKE　サン・スフル　2025（ロゼ微泡）</h3><p class="  ">2022年から続くNEAKEシリーズの第4弾となる2025ヴィンテージ。</p><p class="  ">空知北部　沼田町の自社ブドウのナイアガラとメルロー及び沼田町内で栽培されたセイベル13053を用いてワイン畑浦本にて醸造。</p><p class="  ">収穫後すぐに選果し、全房のまま優しく搾汁。野生酵母でゆっくりと発酵させ、発酵が終わりきる直前の自然な糖を残したまま瓶詰めすることで、</p><p class="  ">NEAKEらしい柔らかい泡と果実味を備えたスパークリングワインに仕上げました。</p><p class="  ">味わいはフルーティーでフレッシュ、辛口に仕上がっております。酸の切れも良くさわやかで、優しい余韻が続きます。</p><p class="  ">ごくごくと一気に飲み干したいスパークリングとして楽しめるワインです。滓が多めなので、十分冷やして開栓してください。</p><p class="  ">ぶどう：ナイアガラ89％、メルロー3％、セイベル13053　8％</p><p class="  ">アルコール：9.5％</p><p class="  ">生産本数：952本</p><p class="  ">醸造場：ワイン畑浦本</p><p class="  ">price：3300円 / 750ML</p><h3 class="  ">NEAKE　サンスフル　2024（赤）</h3><p class="  ">2022年から生産しているNEAKEシリーズの第3弾。2024年の北空知は昨年同様平年より温暖な気候となり、遅霜などの影響もなくブドウは極めて順調に育ちました。</p><p class="  ">ブドウ収穫後樹脂製タンクでマセラシオンカルボニックを3週間、プレス後ステンレスタンクで野生酵母でゆっくり低温発酵し、オリ引き後ビン詰めしました。</p><p class="  ">香りはカシスやベリー系の果実感があり若くて華やかな印象です。味わいはやや軽くシャープな酸味が特徴でさらさらしたタンニンも感じられます。</p><p class="  ">余韻はやや長く梅の風味が少し残ります。フルーティーで華やか、フレッシュな赤ワインです。</p><p class="  ">ぶどう：セイベル13053</p><p class="  ">アルコール：10.0％</p><p class="  ">生産本数：608本</p><p class="  ">醸造場：ワイン畑　浦本</p><p class="  ">price：3360円 / 750ML</p><p class="  ">（完売しました）</p><h3 class="  ">NEAKE　サン・スフル　レッド　2023（ロゼ微泡）</h3><p class="  ">空知北部　沼田町産のブドウ、セイベル13053を用いてワイン畑浦本にて醸造。メセイベルをバスケットプレスを使用し全房のまま優しくプレスし野生酵母で発酵。ほんの少しの糖分を残したまま、SO2無添加でビン詰め、メトードアンセストラルのスパークリングワインとなりました。近年北海道の夏は高温が続き、北海道特有の酸味やフレッシュさが失われる地域が多い中、北空知の沼田町では冷涼な気候を維持し、程よい酸味やフレッシュさを残したワインとなりました。</p><p class="  ">ぶどう：セイベル13053（沼田町産）</p><p class="  ">アルコール：9.0％</p><p class="  ">生産本数：652本</p><p class="  ">醸造場：ワイン畑浦本</p><p class="  ">price：2750円 / 750ML</p><p class="  ">（完売しました）</p><h3 class="  ">宇都宮ヴィンヤード　　　　　　　北海道浦臼町晩生内</h3><h3 class="  ">ウツノミヤルビー　2024（赤）</h3><p class="  ">セイベルの達人として活動していた宇都宮氏。北海道浦臼町晩生内に畑があります。以前は「オソキナイノルビー」として販売していました。</p><p class="  ">2024VTもセイベル100％となっています。ボトルラベルも白を基調にしたデザイン。</p><p class="  ">白ラベルはセイベル100％の年だそうです。</p><p class="  ">醸造はブドウを手除梗し樹脂製キューブタンクに投入。</p><p class="  ">マセラシオンカルボニック法にて抽出、発酵終了後に古樽で約12ヵ月熟成しビン詰めしました。</p><p class="  ">近年セイベル100％のワインは少なくなっています。出来る限り自然に近い栽培方法でつくられる宇都宮さん、ウツノミヤルビーは皆さんに飲んでもらいたいワインです。</p><p class="  ">ぶどう：セイベル13053　100％</p><p class="  ">アルコール：12.0％</p>
+        </details><p class="  ">生産本数：1357本</p><p class="  ">醸造場：10Rワイナリー（北海道岩見沢市）</p><p class="  ">price：3750円 / 750ML</p>
+        <div class="chg" id="p64-1" data-kind="add" data-label="追加" data-snip="（完売しました）">
+          <div class="chg-tags"><span class="tg tg-add">追加</span></div>
+          <p class="ln-add  ">（完売しました）</p>
+        </div><h3 class="  ">ウツノミヤルビー　2023（赤）</h3><p class="  ">セイベルの達人として活動していた宇都宮氏。北海道浦臼町晩生内に畑があります。以前は「オソキナイノルビー」として販売していました。</p><p class="  ">以前のヴィンテージはゲヴュルツトラミネール10～20％の混醸でしたが2023VTはセイベル100％となっています。ボトルラベルも初心に戻り白を基調にしたデザインへ変更。毎年デザインが変わるのも楽しい（デザインはKヴィンヤードのT氏による）。</p>
+        <details class="same-fold"><summary>変更のない 16 行を表示</summary><p class="  ">醸造はブドウを手除梗しステンレスタンクでマセラシオンカルボニック法にて抽出、発酵終了後に古樽で約12ヵ月熟成しビン詰めしました。</p><p class="  ">生き生きとした香りに果実の厚みも感じられ熟成しても面白そうです。正統派セイベルと言っても良いのでは？</p><p class="  ">ぶどう：セイベル13053　100％</p><p class="  ">アルコール：13％</p><p class="  ">生産本数：1190本</p><p class="  ">醸造場：10Rワイナリー（北海道岩見沢市）</p><p class="  ">price：3750円 / 750ML</p><p class="  ">（完売しました）</p><p class=" li ">HOME</p><p class=" li ">フェイスブック</p><p class=" li ">はらだ商店について</p><p class=" li ">インスタグラム</p><p class=" li ">お問い合わせ・発注</p><p class=" li ">イベント</p><p class=" li ">送料</p><p class=" li ">プライバシー・ポリシー</p>
+        </details>
+      </div>
+      
+    </article>
+    
+  </div>
+
+  
+  <aside class="side" aria-label="変更箇所の一覧">
+    <div class="side-in">
+      <div class="side-h">変更箇所 6 件</div>
+      <button type="button" class="jl" data-goto="p7-1"><span class="k-add">＋ 追加</span><span class="sn">（完売しました）</span></button>
+      <button type="button" class="jl" data-goto="p9-1"><span class="k-add">＋ 追加</span><span class="sn">2026.12/24</span></button>
+      <button type="button" class="jl" data-goto="p9-2"><span class="k-del">－ 削除</span><span class="sn">2026.12/1</span></button>
+      <button type="button" class="jl" data-goto="p63-1"><span class="k-add">＋ 追加</span><span class="sn">NAIGARA Hasegawa Vineyar</span></button>
+      <button type="button" class="jl" data-goto="p63-2"><span class="k-del">－ 削除</span><span class="sn">NAIGARA Hasegawa Vineyar</span></button>
+      <button type="button" class="jl" data-goto="p64-1"><span class="k-add">＋ 追加</span><span class="sn">（完売しました）</span></button>
+    </div>
+  </aside>
+  
+</section>
+
+<div class="jump" role="group" aria-label="変更箇所へ移動">
+  <button type="button" class="nv" id="jump-prev" aria-label="前の変更へ">◀</button>
+  <div class="mid" aria-live="polite"><b id="jump-pos">1 / 6</b><span id="jump-label"></span></div>
+  <button type="button" class="nv" id="jump-next" aria-label="次の変更へ">▶</button>
+</div>
+
+
+
+
+
+
+<section aria-label="変更なしのページ">
+  <details class="card fold">
+    <summary>
+      <span class="fold-title"><span class="badge b-ok"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>変更なし</span><span class="fold-note">168件のURLを表示</span></span>
+      <svg class="chev" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+    </summary>
+    <div class="urls">
+      <div>https://harada-sake.jp/j%20wine.html</div>
+      <div>https://harada-sake.jp/mizuki nakai.html</div>
+      <div>https://harada-sake.jp/tokapuchi.html</div>
+      <div>https://harada-sake.jp/hasegawa.html</div>
+      <div>https://harada-sake.jp/soleil.html</div>
+      <div>https://harada-sake.jp/miyamoto.html</div>
+      <div>https://harada-sake.jp/hide.html</div>
+      <div>https://harada-sake.jp/choco true farm.html</div>
+      <div>https://harada-sake.jp/ichi.html</div>
+      <div>https://harada-sake.jp/marumegane.html</div>
+      <div>https://harada-sake.jp/coco.html</div>
+      <div>https://harada-sake.jp/terre de ciel.html</div>
+      <div>https://harada-sake.jp/lan seqqua.html</div>
+      <div>https://harada-sake.jp/tonoto.html</div>
+      <div>https://harada-sake.jp/takizawa.html</div>
+      <div>https://harada-sake.jp/kondo.html</div>
+      <div>https://harada-sake.jp/maro wines.html</div>
+      <div>https://harada-sake.jp/tokachi.html</div>
+      <div>https://harada-sake.jp/raison.html</div>
+      <div>https://harada-sake.jp/ponkotu.html</div>
+      <div>https://harada-sake.jp/nikisangyo.html</div>
+      <div>https://harada-sake.jp/shinga.html</div>
+      <div>https://harada-sake.jp/nobori.html</div>
+      <div>https://harada-sake.jp/tada.html</div>
+      <div>https://harada-sake.jp/ito.html</div>
+      <div>https://harada-sake.jp/kosei.html</div>
+      <div>https://harada-sake.jp/yukikawa.html</div>
+      <div>https://harada-sake.jp/yamazaki.html</div>
+      <div>https://harada-sake.jp/sake.html</div>
+      <div>https://harada-sake.jp/aizawa.html</div>
+      <div>https://harada-sake.jp/bless.html</div>
+      <div>https://harada-sake.jp/contact.html</div>
+      <div>https://harada-sake.jp/rubai.html</div>
+      <div>https://harada-sake.jp/inisye.html</div>
+      <div>https://harada-sake.jp/furano.html</div>
+      <div>https://harada-sake.jp/lowbrow craft.html</div>
+      <div>https://harada-sake.jp/tomapu.html</div>
+      <div>https://harada-sake.jp/hase.html</div>
+      <div>https://harada-sake.jp/hokkaido.html</div>
+      <div>https://harada-sake.jp/chiba.html</div>
+      <div>https://harada-sake.jp/oyamada.html</div>
+      <div>https://harada-sake.jp/YMW.html</div>
+      <div>https://harada-sake.jp/j wine.html</div>
+      <div>https://harada-sake.jp/hamada.html</div>
+      <div>https://harada-sake.jp/ferme 36.html</div>
+      <div>https://harada-sake.jp/takahiko.html</div>
+      <div>https://harada-sake.jp/uramoto.html</div>
+      <div>https://harada-sake.jp/misono.html</div>
+      <div>https://harada-sake.jp/north creek farm.html</div>
+      <div>https://harada-sake.jp/yoka.html</div>
+      <div>https://harada-sake.jp/privacy policy.html</div>
+      <div>https://harada-sake.jp/atsushi.html</div>
+      <div>https://harada-sake.jp/sapporo.html</div>
+      <div>https://harada-sake.jp/housui.html</div>
+      <div>https://harada-sake.jp/mongaku.html</div>
+      <div>https://harada-sake.jp/10R.html</div>
+      <div>https://harada-sake.jp/towa.html</div>
+      <div>https://harada-sake.jp/arimax.html</div>
+      <div>https://harada-sake.jp/kyoeido.html</div>
+      <div>https://harada-sake.jp/due punti.html</div>
+      <div>https://harada-sake.jp/yamadado.html</div>
+      <div>https://harada-sake.jp/yui.html</div>
+      <div>https://harada-sake.jp/event.html</div>
+      <div>https://harada-sake.jp/postage.html</div>
+      <div>https://harada-sake.jp/natural wine 2.html</div>
+      <div>https://harada-sake.jp/torocco.html</div>
+      <div>https://harada-sake.jp/natural wine.html</div>
+      <div>https://harada-sake.jp/company.html</div>
+      <div>https://harada-sake.jp/hatano.html</div>
+      <div>https://harada-sake.jp/chitose.html</div>
+      <div>https://harada-sake.jp/shigei.html</div>
+      <div>https://harada-sake.jp/montille.html</div>
+      <div>https://harada-sake.jp/izutu.html</div>
+      <div>https://harada-sake.jp/syoucyu.html</div>
+      <div>https://harada-sake.jp/ebeotu.html</div>
+      <div>https://harada-sake.jp/hitomi.html</div>
+      <div>https://harada-sake.jp/reisen.html</div>
+      <div>https://harada-sake.jp/hassen.html</div>
+      <div>https://harada-sake.jp/kamikawa hekiun.html</div>
+      <div>https://harada-sake.jp/dewazakura.html</div>
+      <div>https://harada-sake.jp/niseko.html</div>
+      <div>https://harada-sake.jp/fukutsukasa.html</div>
+      <div>https://harada-sake.jp/kakuemon.html</div>
+      <div>https://harada-sake.jp/shidaizumi.html</div>
+      <div>https://harada-sake.jp/matumoto.html</div>
+      <div>https://harada-sake.jp/takasago.html</div>
+      <div>https://harada-sake.jp/mikoturu.html</div>
+      <div>https://harada-sake.jp/kamikawa ryokukyu.html</div>
+      <div>https://harada-sake.jp/kubota.html</div>
+      <div>https://harada-sake.jp/gohhou.html</div>
+      <div>https://harada-sake.jp/fukukomachi.html</div>
+      <div>https://harada-sake.jp/midorikawa.html</div>
+      <div>https://harada-sake.jp/kitanonishiki.html</div>
+      <div>https://harada-sake.jp/essyu.html</div>
+      <div>https://harada-sake.jp/michizakura.html</div>
+      <div>https://harada-sake.jp/hakkaizan.html</div>
+      <div>https://harada-sake.jp/kitanokatu.html</div>
+      <div>https://harada-sake.jp/minami.html</div>
+      <div>https://harada-sake.jp/Cantina Giardino.html</div>
+      <div>https://harada-sake.jp/Trinchero.html</div>
+      <div>https://harada-sake.jp/JudithBeck.html</div>
+      <div>https://harada-sake.jp/Andrea Cervini.html</div>
+      <div>https://harada-sake.jp/Il Moralizzatore.html</div>
+      <div>https://harada-sake.jp/Daniele Portinari.html</div>
+      <div>https://harada-sake.jp/Liquid RR.html</div>
+      <div>https://harada-sake.jp/AmosBaneres.html</div>
+      <div>https://harada-sake.jp/Sato.html</div>
+      <div>https://harada-sake.jp/QuasarWines.html</div>
+      <div>https://harada-sake.jp/Dexheimer.html</div>
+      <div>https://harada-sake.jp/Giuaani.html</div>
+      <div>https://harada-sake.jp/L&#39;Acino.html</div>
+      <div>https://harada-sake.jp/Muni.html</div>
+      <div>https://harada-sake.jp/Piri Wein.html</div>
+      <div>https://harada-sake.jp/La Calabretta.html</div>
+      <div>https://harada-sake.jp/WeingutWeigand.html</div>
+      <div>https://harada-sake.jp/Delinquente.html</div>
+      <div>https://harada-sake.jp/La Biancara.html</div>
+      <div>https://harada-sake.jp/BK.html</div>
+      <div>https://harada-sake.jp/Reynald Heaule.html</div>
+      <div>https://harada-sake.jp/Bornard.html</div>
+      <div>https://harada-sake.jp/KevinDescombes.html</div>
+      <div>https://harada-sake.jp/JMDreyer.html</div>
+      <div>https://harada-sake.jp/Ruca.html</div>
+      <div>https://harada-sake.jp/Descrambe.html</div>
+      <div>https://harada-sake.jp/Mosse.html</div>
+      <div>https://harada-sake.jp/Bonhomme.html</div>
+      <div>https://harada-sake.jp/Elisabeth.html</div>
+      <div>https://harada-sake.jp/LaurentSaillard.html</div>
+      <div>https://harada-sake.jp/FondCypres.html</div>
+      <div>https://harada-sake.jp/KarimVIONNET.html</div>
+      <div>https://harada-sake.jp/No Control.html</div>
+      <div>https://harada-sake.jp/Binner.html</div>
+      <div>https://harada-sake.jp/Mai et Kenji.html</div>
+      <div>https://harada-sake.jp/LaBohemu.html</div>
+      <div>https://harada-sake.jp/JeanFoillard.html</div>
+      <div>https://harada-sake.jp/Briseau.html</div>
+      <div>https://harada-sake.jp/Les Cepheides.html</div>
+      <div>https://harada-sake.jp/LeMasD&#39;Agalis.html</div>
+      <div>https://harada-sake.jp/Tutti Frutti Ananas.html</div>
+      <div>https://harada-sake.jp/Fort Manel.html</div>
+      <div>https://harada-sake.jp/MarcTempe.html</div>
+      <div>https://harada-sake.jp/MarcelDeiss.html</div>
+      <div>https://harada-sake.jp/Sonnette.html</div>
+      <div>https://harada-sake.jp/AlexFoillard.html</div>
+      <div>https://harada-sake.jp/NoellaMorantin.html</div>
+      <div>https://harada-sake.jp/JulienMeyer.html</div>
+      <div>https://harada-sake.jp/Adrien DACQUIN.html</div>
+      <div>https://harada-sake.jp/Engel.html</div>
+      <div>https://harada-sake.jp/Lou Dumont.html</div>
+      <div>https://harada-sake.jp/Catherine Riss.html</div>
+      <div>https://harada-sake.jp/Cossard.html</div>
+      <div>https://harada-sake.jp/Chahut et Prodiges.html</div>
+      <div>https://harada-sake.jp/Cyril Alonso.html</div>
+      <div>https://harada-sake.jp/Julien Pineau.html</div>
+      <div>https://harada-sake.jp/RolandSchmitt.html</div>
+      <div>https://harada-sake.jp/Matthieu Dumarcher.html</div>
+      <div>https://harada-sake.jp/Le Clos du Tue-Boeuf.html</div>
+      <div>https://harada-sake.jp/Gimios.html</div>
+      <div>https://harada-sake.jp/Bruno Duchene.html</div>
+      <div>https://harada-sake.jp/Ginglinger.html</div>
+      <div>https://harada-sake.jp/Deux Terres.html</div>
+      <div>https://harada-sake.jp/SebastienRiffault.html</div>
+      <div>https://harada-sake.jp/Romain Henin.html</div>
+      <div>https://harada-sake.jp/banryoku.html</div>
+      <div>https://harada-sake.jp/gin no mizu.html</div>
+      <div>https://harada-sake.jp/mitake.html</div>
+      <div>https://harada-sake.jp/hozan jousen.html</div>
+      <div>https://harada-sake.jp/tominohouzan.html</div>
+    </div>
+  </details>
+</section>
+
+
+</main>
+<script>
+(function () {
+  var btns = document.querySelectorAll('[data-set-theme]');
+  function sync() {
+    var t = document.documentElement.getAttribute('data-theme');
+    btns.forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-set-theme') === t));
+    });
+  }
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () { window.wcmSetTheme(b.getAttribute('data-set-theme')); });
+  });
+  new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  sync();
+})();
+</script>
+
+<script>
+(function () {
+  var groups = Array.prototype.slice.call(document.querySelectorAll('.chg'));
+  var i = 0, posEl = document.getElementById('jump-pos'), labEl = document.getElementById('jump-label');
+  var MARK = { add: '＋', del: '－', mod: '～' };
+  function show(n, scroll) {
+    if (!groups.length) return;
+    i = (n + groups.length) % groups.length;
+    groups.forEach(function (g) { g.classList.remove('cur'); });
+    var g = groups[i];
+    g.classList.add('cur');
+    var d = g.closest('details'); if (d) d.open = true;
+    if (posEl) posEl.textContent = (i + 1) + ' / ' + groups.length;
+    if (labEl) labEl.textContent = (MARK[g.dataset.kind] || '') + ' ' + g.dataset.label + '　' + g.dataset.snip;
+    if (scroll) g.scrollIntoView({ block: g.offsetHeight > window.innerHeight * 0.6 ? 'start' : 'center', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }
+  var prev = document.getElementById('jump-prev'), next = document.getElementById('jump-next');
+  if (prev) prev.addEventListener('click', function () { show(i - 1, true); });
+  if (next) next.addEventListener('click', function () { show(i + 1, true); });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-goto]'), function (b) {
+    b.addEventListener('click', function () {
+      var idx = groups.indexOf(document.getElementById(b.getAttribute('data-goto')));
+      if (idx >= 0) show(idx, true);
+    });
+  });
+  var tgl = document.getElementById('toggle-same');
+  if (tgl) tgl.addEventListener('click', function () {
+    var open = tgl.getAttribute('aria-pressed') !== 'true';
+    tgl.setAttribute('aria-pressed', String(open));
+    tgl.textContent = open ? '変更のない部分を折りたたむ' : '変更のない部分もすべて表示';
+    Array.prototype.forEach.call(document.querySelectorAll('.same-fold'), function (d) { d.open = open; });
+  });
+  if (groups.length) show(0, false);
+  if (groups.length) groups[0].classList.remove('cur');
+})();
+</script>
+
+</body>
+</html>
