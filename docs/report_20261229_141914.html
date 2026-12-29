@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>サイト変更レポート 2026年12月29日 14:19:14(JST)</title>
+<script>
+/* 描画前に配色を決める: 保存した選択 > 端末の設定 */
+(function () {
+  var KEY = 'wcm-theme';
+  var root = document.documentElement;
+  var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
+  function saved() {
+    var v = null;
+    try { v = localStorage.getItem(KEY); } catch (e) {}
+    return v === 'light' || v === 'dark' ? v : null;
+  }
+  function system() { return mq && mq.matches ? 'light' : 'dark'; }
+  root.setAttribute('data-theme', saved() || system());
+  /* 一度も選んでいない間は、端末の設定変更に追従する */
+  function follow() { if (!saved()) root.setAttribute('data-theme', system()); }
+  if (mq) {
+    if (mq.addEventListener) mq.addEventListener('change', follow);
+    else if (mq.addListener) mq.addListener(follow);
+  }
+  window.wcmSetTheme = function (t) {
+    if (t !== 'light' && t !== 'dark') return;
+    root.setAttribute('data-theme', t);
+    try { localStorage.setItem(KEY, t); } catch (e) {}
+  };
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root, :root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0E1218; --nav: #0A0E13; --nav-line: #232C37;
+  --surface: #151B23; --sunken: #11161D; --meta: #1B232D;
+  --border: #2A3441; --line: #232C37;
+  --ink: #E8EEF5; --ink2: #B5C2D1; --muted: #9AA8B8; --icon: #7B8A9C;
+  --accent: #5BC0FF; --on-accent: #08121C; --seg-on: #1B2A3B;
+  --chip-on: #10283D; --chip-on-ink: #E3F2FF; --chip-off-line: #3A4756; --chip-box: #7B8A9C;
+  --ch-bg: #3A2A07; --ch-ink: #FFC657;
+  --nw-bg: #0F2A4A; --nw-ink: #8CC4FF;
+  --e404-bg: #3A2410; --e404-ink: #FFB27A;
+  --err-bg: #4A1717; --err-ink: #FFA3A3;
+  --ok-bg: #10301F; --ok-ink: #7FDCA0;
+  --unk-bg: #263040; --unk-ink: #B5C2D1;
+  --add-bg: #10321F; --add-ink: #C8F6D8; --add-sign: #5FD68A;
+  --del-bg: #3A161B; --del-ink: #FFC9CF; --del-sign: #FF8A96;
+  --ctx: #D5DEE8; --url: #C3CFDC;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #F3F5F8; --nav: #FFFFFF; --nav-line: #DDE3EA;
+  --surface: #FFFFFF; --sunken: #FBFCFD; --meta: #EEF2F7;
+  --border: #DDE3EA; --line: #E7EBF0;
+  --ink: #121C27; --ink2: #3F4C5A; --muted: #4F5E6E; --icon: #6B7B8C;
+  --accent: #1D4ED8; --on-accent: #FFFFFF; --seg-on: #E6EDFD;
+  --chip-on: #E6EDFD; --chip-on-ink: #14308C; --chip-off-line: #C5CEDA; --chip-box: #8696A8;
+  --ch-bg: #FFF0D1; --ch-ink: #7A4300;
+  --nw-bg: #E0ECFF; --nw-ink: #123E8F;
+  --e404-bg: #FFEDD5; --e404-ink: #9A3412;
+  --err-bg: #FDE3E3; --err-ink: #8A1C1C;
+  --ok-bg: #E4F3EA; --ok-ink: #14532D;
+  --unk-bg: #E9EDF2; --unk-ink: #3F4C5A;
+  --add-bg: #D9F2E0; --add-ink: #0F3D22; --add-sign: #14532D;
+  --del-bg: #FBE0E0; --del-ink: #7A1B1B; --del-sign: #A12020;
+  --ctx: #1F2B38; --url: #1F2B38;
+}
+/* JavaScript が使えない場合のみ、端末の設定に合わせる */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    color-scheme: light;
+    --bg: #F3F5F8; --nav: #FFFFFF; --nav-line: #DDE3EA;
+    --surface: #FFFFFF; --sunken: #FBFCFD; --meta: #EEF2F7;
+    --border: #DDE3EA; --line: #E7EBF0;
+    --ink: #121C27; --ink2: #3F4C5A; --muted: #4F5E6E; --icon: #6B7B8C;
+    --accent: #1D4ED8; --on-accent: #FFFFFF; --seg-on: #E6EDFD;
+    --chip-on: #E6EDFD; --chip-on-ink: #14308C; --chip-off-line: #C5CEDA; --chip-box: #8696A8;
+    --ch-bg: #FFF0D1; --ch-ink: #7A4300;
+    --nw-bg: #E0ECFF; --nw-ink: #123E8F;
+    --e404-bg: #FFEDD5; --e404-ink: #9A3412;
+    --err-bg: #FDE3E3; --err-ink: #8A1C1C;
+    --ok-bg: #E4F3EA; --ok-ink: #14532D;
+    --unk-bg: #E9EDF2; --unk-ink: #3F4C5A;
+    --add-bg: #D9F2E0; --add-ink: #0F3D22; --add-sign: #14532D;
+    --del-bg: #FBE0E0; --del-ink: #7A1B1B; --del-sign: #A12020;
+    --ctx: #1F2B38; --url: #1F2B38;
+  }
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: "IBM Plex Sans JP", "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", Meiryo, system-ui, sans-serif;
+  font-size: 15px; line-height: 1.6;
+  --mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, "BIZ UDGothic", "MS Gothic", monospace;
+}
+a { color: inherit; text-decoration: none; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.nav { background: var(--nav); border-bottom: 1px solid var(--nav-line); }
+.nav-inner {
+  max-width: 1040px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 32px); min-height: 60px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 16px;
+}
+.brand { display: flex; align-items: center; gap: 10px; min-height: 60px; }
+.logo {
+  width: 30px; height: 30px; border-radius: 8px; background: var(--accent); color: var(--on-accent);
+  display: flex; align-items: center; justify-content: center;
+}
+.brand-name { font-size: 16px; font-weight: 700; }
+.brand-sub { font-size: 13px; color: var(--muted); }
+.seg { display: inline-flex; gap: 2px; padding: 2px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+.seg button {
+  display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px;
+  border: 1.5px solid transparent; border-radius: 8px; background: transparent; color: var(--muted); cursor: pointer;
+}
+.seg button[aria-pressed="true"] { background: var(--seg-on); color: var(--ink); border-color: var(--accent); }
+
+.wrap {
+  max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px;
+  padding: clamp(12px, 4vw, 40px) clamp(16px, 4vw, 32px) 64px;
+}
+h1 { margin: 0; font-size: clamp(22px, 5vw, 26px); line-height: 1.3; font-weight: 700; }
+h2 { margin: 0; font-size: 18px; line-height: 1.3; font-weight: 700; }
+.sub { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
+
+.badge {
+  display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px;
+  border-radius: 6px; font-size: 13px; font-weight: 700; white-space: nowrap;
+}
+.b-changed  { background: var(--ch-bg);   color: var(--ch-ink); }
+.b-new      { background: var(--nw-bg);   color: var(--nw-ink); }
+.b-error404 { background: var(--e404-bg); color: var(--e404-ink); }
+.b-error    { background: var(--err-bg);  color: var(--err-ink); }
+.b-ok       { background: var(--ok-bg);   color: var(--ok-ink); }
+.b-unknown  { background: var(--unk-bg);  color: var(--unk-ink); }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+.back { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; min-height: 44px; color: var(--accent); font-size: 14px; font-weight: 700; }
+.stack { display: flex; flex-direction: column; gap: 12px; }
+.meta { padding: 14px 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 14px 24px; }
+.k { font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: 0.08em; }
+.v { margin-top: 2px; font-family: var(--mono); font-size: 14px; overflow-wrap: anywhere; }
+.v a { color: var(--accent); text-decoration: underline; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 12px; }
+.stat { padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.num { font-family: var(--mono); font-size: 28px; line-height: 1.1; font-weight: 500; }
+.num small { margin-left: 4px; font-family: inherit; font-size: 13px; color: var(--muted); }
+.page { overflow: hidden; }
+.page-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 12px 16px; }
+.page-url { flex: 1 1 240px; min-width: 0; margin: 0; font-family: var(--mono); font-size: 14px; line-height: 1.5; font-weight: 500; overflow-wrap: anywhere; }
+.page-url a:hover { text-decoration: underline; }
+.page-stats { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+.page-stats .p { color: var(--add-sign); font-weight: 700; }
+.page-stats .m { color: var(--del-sign); font-weight: 700; }
+.note { padding: 12px 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: start; }
+.side { display: none; }
+.side-in { position: sticky; top: 16px; display: flex; flex-direction: column; gap: 8px; }
+.side-h { font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: 0.08em; }
+.jl { display: flex; align-items: baseline; gap: 8px; min-height: 44px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--ink); font-size: 14px; text-align: left; cursor: pointer; width: 100%; font-family: inherit; }
+.jl:hover { background: var(--meta); }
+.jl .sn { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink2); }
+.k-add { color: var(--add-sign); font-weight: 700; white-space: nowrap; }
+.k-del { color: var(--del-sign); font-weight: 700; white-space: nowrap; }
+.k-mod { color: var(--ch-ink); font-weight: 700; white-space: nowrap; }
+.tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.btn { min-height: 44px; padding: 0 16px; border: 1px solid var(--chip-off-line); border-radius: 999px; background: transparent; color: var(--ink); font: inherit; font-size: 14px; cursor: pointer; }
+.btn:hover { background: var(--meta); }
+.paper { border-top: 1px solid var(--line); background: #fff; color: #222; padding: 16px clamp(12px, 3vw, 28px); font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif; font-size: 15px; line-height: 1.9; overflow-wrap: anywhere; }
+.paper p, .paper h3 { margin: 0 0 4px; }
+.paper h3 { font-size: 16px; font-weight: 700; line-height: 1.6; }
+.paper .li::before { content: "・"; }
+.paper .b { font-weight: 700; }
+.paper ins { background: #BFEACB; color: #0F3D22; text-decoration: underline; text-decoration-color: #14532D; }
+.paper del { background: #F8CFCF; color: #7A1B1B; }
+.chg { margin: 10px 0; padding: 6px 0; scroll-margin: 80px 0 120px; border-radius: 4px; }
+.chg.cur { outline: 3px solid #1D4ED8; outline-offset: 3px; }
+.chg-tags { display: flex; gap: 6px; margin-bottom: 4px; }
+.tg { display: inline-block; padding: 1px 10px; border-radius: 999px; color: #fff; font: 700 12px/1.6 "IBM Plex Sans JP", system-ui, sans-serif; }
+.tg-add { background: #14532D; } .tg-del { background: #A12020; } .tg-mod { background: #7A4300; }
+.ln-add, .ln-del, .ln-mod { padding: 4px 12px; margin: 2px 0; border-radius: 2px; border-left: 4px solid; }
+.ln-add { background: #D9F2E0; border-color: #14532D; }
+.ln-del { background: #FBE0E0; border-color: #A12020; color: #7A1B1B; }
+.ln-del p, .ln-del h3 { text-decoration: line-through; text-decoration-color: #A12020; }
+.ln-mod { background: #FFF6E0; border-color: #7A4300; }
+.same-fold { margin: 8px 0; }
+.same-fold summary { list-style: none; display: flex; align-items: center; justify-content: center; min-height: 44px; border: 1px dashed #98A4B3; border-radius: 6px; background: #F1F3F6; color: #3F4C5A; font: 14px "IBM Plex Sans JP", system-ui, sans-serif; cursor: pointer; }
+.same-fold summary::-webkit-details-marker { display: none; }
+.same-fold[open] summary { margin-bottom: 8px; }
+.jump { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; display: flex; align-items: center; gap: 10px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: var(--nav); border-top: 1px solid var(--nav-line); }
+.jump .nv { flex: 0 0 48px; height: 48px; border: 1px solid var(--chip-off-line); border-radius: 10px; background: var(--surface); color: var(--ink); font-size: 18px; cursor: pointer; }
+.jump .mid { flex: 1; min-width: 0; text-align: center; font-size: 13px; line-height: 1.5; }
+.jump .mid b { font-size: 14px; }
+.jump .mid span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink2); }
+@media (min-width: 960px) {
+  .layout { grid-template-columns: minmax(0, 1fr) 260px; }
+  .side { display: block; }
+  .jump { display: none; }
+}
+@media (max-width: 959px) { .wrap { padding-bottom: 104px; } }
+.fold { overflow: hidden; }
+.fold summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 0 16px; cursor: pointer; }
+.fold summary::-webkit-details-marker { display: none; }
+.fold-title { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.fold-note { font-size: 14px; color: var(--ink2); }
+.chev { flex: 0 0 auto; color: var(--icon); transition: transform 0.15s; }
+.fold[open] .chev { transform: rotate(180deg); }
+.urls { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+.urls > * { padding: 12px 16px; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 13px; color: var(--url); overflow-wrap: anywhere; }
+.urls a:hover { text-decoration: underline; }
+
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="メイン">
+  <div class="nav-inner">
+    <div class="brand">
+      <span class="logo"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
+      <span class="brand-name">WebCrawler</span>
+      <span class="brand-sub">Monitor</span>
+    </div>
+    <div class="seg" role="group" aria-label="配色の切り替え">
+      <button type="button" data-set-theme="dark" aria-label="ダーク配色" aria-pressed="false">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      </button>
+      <button type="button" data-set-theme="light" aria-label="ライト配色" aria-pressed="false">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+<main class="wrap">
+
+<div>
+  <a class="back" href="index.html">
+    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg>
+    レポート一覧に戻る
+  </a>
+  <h1>サイト変更レポート</h1>
+</div>
+
+<section class="card meta" aria-label="実行情報">
+  <div>
+    <div class="k">生成日時</div>
+    <div class="v">2026年12月29日 14:19:14(JST)</div>
+  </div>
+  <div>
+    <div class="k">起点URL</div>
+    <div class="v"><a href="https://harada-sake.jp/j%20wine.html">https://harada-sake.jp/j%20wine.html</a></div>
+  </div>
+</section>
+
+<section class="stats" aria-label="結果の集計">
+  <div class="card stat"><span class="badge b-changed"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>変更</span><span class="num">5<small>件</small></span></div>
+  
+  
+  
+  <div class="card stat"><span class="badge b-ok"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>変更なし</span><span class="num">167<small>件</small></span></div>
+</section>
+
+
+
+
+<section class="layout" aria-label="変更・新規ページ">
+  <div class="stack" style="min-width:0">
+    <h2>変更・新規ページ</h2>
+    
+    <div class="tools">
+      <button type="button" class="btn" id="toggle-same" aria-pressed="false">変更のない部分もすべて表示</button>
+      <span class="sub" style="margin:0">変更箇所 11 件</span>
+    </div>
+    
+    
+    <article class="card page">
+      <div class="page-head">
+        <span class="badge b-changed"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>変更</span>
+        <h3 class="page-url"><a href="https://harada-sake.jp/kosei.html" target="_blank" rel="noopener">https://harada-sake.jp/kosei.html</a></h3>
+        
+        <span class="page-stats"><span class="p">＋1</span> / <span class="m">−0</span> / <span class="k-mod">～0</span> 行</span>
+        
+      </div>
+      
+      <div class="paper" role="region" aria-label="変更後のページ（変更箇所つき）" tabindex="0">
+        <details class="same-fold"><summary>変更のない 51 行を表示</summary><p class="  ">ドメーヌ・コーセイ</p><h3 class="  ">はらだ商店ご利用方法</h3><p class=" li ">原田商店について</p><p class=" li ">お問い合わせ・ご注文方法</p><p class=" li ">送料</p><p class=" li ">プライバシー・ポリシー</p><p class=" li ">イベント</p><h3 class="  ">ドメーヌ・コーセイ　　Domaine KOSEI　　　　長野県塩尻市片丘</h3><p class="  ">シャトー・メルシャンの元醸造責任者の味村興成氏が塩尻市片丘で開業したワイナリー。</p><p class="  ">日本ワインの中心的存在で、メルロの第1人者です。醸造所を中心に片丘地区に10か所の自社圃場を持っています。</p><p class="  ">PRIME SERIES　プライムシリーズは素数のように神秘的で美しいワインを追い求めてできたワインシリーズ。</p><p class="  ">買い付けブドウの収穫地域を3つに分け、使用する樽にも変化をつけています。</p><p class="  ">「プライベート・ローズセレクション」は、信州塩尻市片丘地区のテロワールを表現するDomaine KOSEI 至極のブランド。</p><h3 class="  ">メルロー・ロゼ　2024　（K.K.edition)</h3><p class="  ">5年前のファーストヴィンテージ（2019年）の時に、 試験的に醸造しましたロゼ2019年（樽育成・ボルドースタイル、生産本数約300本）は 好評のうちに完売。</p><p class="  ">2024年の仕込みで、さらに完成度を高めた樽育成のロゼを醸造しました。春にリリースした、辛口ロゼとはひと味違うボルドースタイル。これからの夏の季節によく冷やしていろいろなシーンで美味しく飲めることでしょう。</p><p class="  ">良く冷やした状態でグラスに注ぐと、非常に爽やかでフルーティですが、温度が上がって来ると、ほのかな樽香が立ち上り、温度変化でも楽しめます。</p><p class="  ">品種：自家農園産メルロー</p><p class="  ">生産本数：1100本</p><p class="  ">price: 3300円　/750ml</p><h3 class="  ">メルロー・ロゼ　2023　無濾過・極辛口</h3><p class="  ">メルロのブドウを除梗・破砕後タンクに入れ、その後しばらくして淡いピンク色の果汁を別のタンクへ引き抜いて発酵させるセニエ法により醸造しました。</p><p class="  ">ステンレスタンクで発酵後、オリからワインへ旨味を溶け込ませるシュール・リー製法 により仕上げました。</p><p class="  ">ステンレスタンクにて低温でゆっくりと発酵させたため、フルーティなワインに仕上がっています。</p><p class="  ">品種：自家農園産メルロー</p><p class="  ">price: 2970円　/750ml</p><p class="  ">（完売しました）</p><h3 class="  ">片丘メルロー　2022　アメリカンオーク（赤）</h3><p class="  ">米国・ケンタッキー州の澄み切った空の下、ブルーグラスの牧草地やタバコ畑に囲まれ3 年間じっくり自然乾燥され、昔ながらのフランス式方法で製樽された最高級のアメリカンオークです。</p><p class="  ">ワインにナツメグ、シナモンのアクセント、キャラメル、ブリオッシュ、トースティーな香味を与え、優雅さや繊細なバランスをもたらします。</p><p class="  ">品種：自家農園産メルロー</p><p class="  ">樽育成期間：16ヵ月</p><p class="  ">販売本数：180ケース</p><p class="  ">price: 4730円　/750ml</p><h3 class="  ">片丘メルロー　2022　フレンチオーク（赤）</h3><p class="  ">フレンチオークでの育成には、選りすぐった複数のフレンチオーク樽を組み合わせました。製樽所それぞれの持つキャラクターが絡み合いシナジー効果が生まれ、凝縮されています。</p><p class="  ">ドラマチックなトップの香味、甘いバニラ、豊かでまろやかに広がるタンニン、複雑で厚みのある味わい、そして長く続く余韻。この上品で奥深いフィネスとエレガンスをお楽しみ下さい。</p><p class="  ">品種：自家農園産メルロー</p><p class="  ">樽育成期間：16ヵ月</p><p class="  ">販売本数：260ケース</p><p class="  ">price: 4730円　/750ml</p><h3 class="  ">Cherry Bonica &amp; Beverly　2020（赤）チェリーボニカ＆ビバリー</h3><p class="  ">Domaine KOSEI　の新シリーズ「プライベート・ローズセレクション」。</p><p class="  ">畑の個性や凝縮感のあるブドウを個別に醸造したワインに名付けるシリーズ。2020</p><p class="  ">ヴィンテージでは Cherry Bonica 圃場とBeverly圃場にて収穫したブドウで醸造したワインがこのシリーズに選ばれました。</p><p class="  ">ブドウ栽培において一役を担うバラに敬意を表し、信州塩尻市片丘地区のテロワールを表現するDomaine</p><p class="  ">KOSEI 至極のブランドです。</p><p class="  ">フレンチオークの新樽にて約15ヶ月樽育成し、瓶詰後セラーにて約6ヶ月間瓶熟成 させました。</p><p class="  ">果実味豊かな香りとバランスのとれた樽香が感じられ、凝縮感のある味わいと滑らかなタンニンが口中に心地よい余韻を与えてくれます。</p><p class="  ">日本ならではの凛としてエレガントなワインに仕上がりました 。</p><p class="  ">品種：メルロー</p>
+        </details><p class="  ">生産地：自社農園（長野県塩尻市片丘地区 Cherry Bonica＆Beverly 圃場）</p><p class="  ">生産本数：1100本</p><p class="  ">price: 6600円　/750ml</p>
+        <div class="chg" id="p25-1" data-kind="add" data-label="追加" data-snip="（完売しました）">
+          <div class="chg-tags"><span class="tg tg-add">追加</span></div>
+          <p class="ln-add  ">（完売しました）</p>
+        </div><h3 class="  ">メルロ　401　桔梗　2023（赤）</h3><p class="  ">PRIME SERIES　プライムシリーズ</p><p class="  ">アメリカンオークで樽育成（約7か月）。今すぐ飲んでもお楽しみいただけますが、更に数年瓶熟成させると、より美味しくお召し上がり頂けます。</p>
+        <details class="same-fold"><summary>変更のない 23 行を表示</summary><p class="  ">品種：桔梗が原産メルロー</p><p class="  ">price: 3300円　/750ml</p><p class="  ">（完売しました）</p><h3 class="  ">メルロ　503　塩尻　2021（赤）</h3><p class="  ">PRIME SERIES　プライムシリーズ</p><p class="  ">アメリカンオークとフレンチオークで樽育成（約7か月）したワインをベストな比率でブレンド。それぞれの良さが醸し出された芳醇な香味。</p><p class="  ">品種：塩尻産メルロー</p><p class="  ">price: 3300円　/750ml</p><p class="  ">（完売しました）</p><h3 class="  ">メルロ　601　信州　2022（赤）</h3><p class="  ">PRIME SERIES　プライムシリーズ</p><p class="  ">フレンチオークで樽育成（約7か月）。エレガントな樽香の余韻が心地良く長く感じられ、今後の瓶熟成が期待出来ます。</p><p class="  ">品種：長野県産メルロー</p><p class="  ">price: 3300円　/750ml</p><p class="  ">（完売しました）</p><p class=" li ">HOME</p><p class=" li ">フェイスブック</p><p class=" li ">はらだ商店について</p><p class=" li ">インスタグラム</p><p class=" li ">お問い合わせ・発注</p><p class=" li ">イベント</p><p class=" li ">送料</p><p class=" li ">プライバシー・ポリシー</p>
+        </details>
+      </div>
+      
+    </article>
+    
+    <article class="card page">
+      <div class="page-head">
+        <span class="badge b-changed"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>変更</span>
+        <h3 class="page-url"><a href="https://harada-sake.jp/kakuemon.html" target="_blank" rel="noopener">https://harada-sake.jp/kakuemon.html</a></h3>
+        
+        <span class="page-stats"><span class="p">＋42</span> / <span class="m">−31</span> / <span class="k-mod">～0</span> 行</span>
+        
+      </div>
+      
+      <div class="paper" role="region" aria-label="変更後のページ（変更箇所つき）" tabindex="0">
+        <details class="same-fold"><summary>変更のない 24 行を表示</summary><p class="  ">角右衛門　木村酒造</p><h3 class="  ">日本酒</h3><p class=" li ">上川大雪　緑丘蔵(北海道)</p><p class=" li ">上川大雪　碧雲蔵(北海道)</p><p class=" li ">三千櫻(北海道)</p><p class=" li ">郷宝(北海道)</p><p class=" li ">北の錦(北海道)</p><p class=" li ">二世古(北海道)</p><p class=" li ">福司(北海道)</p><p class=" li ">国士無双(北海道)</p><p class=" li ">北の勝(北海道)</p><p class=" li ">陸奥八仙(青森)</p><p class=" li ">福小町(秋田)</p><p class=" li ">角右衛門(秋田)</p><p class=" li ">出羽桜(山形)</p><p class=" li ">御湖鶴(長野)</p><p class=" li ">久保田(新潟)</p><p class=" li ">越州(新潟)</p><p class=" li ">八海山(新潟)</p><p class=" li ">緑川(新潟)</p><p class=" li ">残草蓬莱/昇龍蓬莱(神奈川)</p><p class=" li ">いづみ橋(神奈川)</p><p class=" li ">志太泉(静岡)</p><p class=" li ">醴泉(岐阜)</p>
+        </details><p class=" li ">澤屋まつもと(京都)</p><p class=" li ">南(高知)</p><h3 class="  ">角右衛門　　　　　秋田県湯沢市　　木村酒造</h3>
+        <div class="chg" id="p80-1" data-kind="add" data-label="追加" data-snip="角右衛門　純米しぼりたて生　超速即詰（直汲み）">
+          <div class="chg-tags"><span class="tg tg-add">追加</span></div>
+          <h3 class="ln-add  ">角右衛門　純米しぼりたて生　超速即詰（直汲み）</h3>
+          <p class="ln-add  ">原料米：秋田県産ぎんさん</p>
+          <p class="ln-add  ">精米歩合：60％</p>
+          <p class="ln-add  ">日本酒度：+2.0</p>
+          <p class="ln-add  ">酸度：1.6</p>
+          <p class="ln-add  ">アミノ酸度：1.6</p>
+          <p class="ln-add  ">酵母：協会1001号</p>
+          <p class="ln-add  ">アルコール度：16.5度</p>
+          <p class="ln-add  ">醪を搾った直後に超速即詰めし、ピチピチとしたガス感を残したままお届けします。本年産原料米が高温障害のためであろう、非常に硬くて溶けないという過程をたどってます。</p>
+          <p class="ln-add  ">昨年がキレイとすれば本年はしっかり系となっています。和梨を思わせる果実感、適度な酸と余韻はキレがある良い出来です。</p>
+          <p class="ln-add  ">価格：720ml　1710円/1.8L　3080円</p>
+          <h3 class="ln-add  ">角右衛門　三みだれ　特別純米</h3>
+          <p class="ln-add  ">原料米：全量秋田県産ぎんさん61％、一穂積22％、吟の精17％</p>
+          <p class="ln-add  ">精米歩合：60％</p>
+          <p class="ln-add  ">日本酒度：+0.5</p>
+          <p class="ln-add  ">酸度：1.4</p>
+          <p class="ln-add  ">アミノ酸度：1.3</p>
+          <p class="ln-add  ">アルコール度：15.5度</p>
+          <p class="ln-add  ">3つの酒を合わせたら、想像を超える1本になりました。</p>
+          <p class="ln-add  ">個性の異なる3種の酒をブレンド。旨味、コク、キレ。</p>
+          <p class="ln-add  ">それぞれの個性が重なり合い、深くまろやかで、それでいて透明感のある後味を生み出しました。</p>
+          <p class="ln-add  ">価格：720ml　1760円　/1.8Ｌ　3080円</p>
+          <h3 class="ln-add  ">角右衛門　金ラベル　特別純米</h3>
+          <p class="ln-add  ">原料米：美山錦</p>
+          <p class="ln-add  ">精米歩合：60％</p>
+          <p class="ln-add  ">日本酒度：+2.0</p>
+          <p class="ln-add  ">酸度：1.7</p>
+          <p class="ln-add  ">アミノ酸度：0.9</p>
+          <p class="ln-add  ">アルコール度：16.5度</p>
+          <p class="ln-add  ">秋田酵母の特性を生かし、爽やかに広がる香りや甘酸辛苦渋の五味と旨味、コクを併せ持つ味わいを表現しました。冷からぬる燗まで様々な温度帯でお楽しみ頂けます。</p>
+          <p class="ln-add  ">価格：720ml　1820円　/1.8Ｌ　3540円</p>
+          <h3 class="ln-add  ">角右衛門　青ラベル　純米吟醸</h3>
+          <p class="ln-add  ">原料米：一穂積</p>
+          <p class="ln-add  ">精米歩合：55％</p>
+          <p class="ln-add  ">日本酒度：+3.0</p>
+          <p class="ln-add  ">酸度：1.5</p>
+          <p class="ln-add  ">アミノ酸度：1.1</p>
+          <p class="ln-add  ">アルコール度：16.5度</p>
+          <p class="ln-add  ">創業1615年の木村酒造3代目当主「角右衛門」の名をとった限定流通酒。</p>
+          <p class="ln-add  ">IWC 2012（インターナショナル・ワイン・チャレンジ）のSAKE部門で世界一に輝いた実績があります。</p>
+          <p class="ln-add  ">果実を連想させる含み香、雑味少なく軽快でフレッシュな旨味。程よい酸と絶妙な苦みのフィニッシュが食欲を進めます。重ねる杯数と変化する温度帯で様々な表情を見せます。</p>
+          <p class="ln-add  ">価格：720ml　1980円/1.8Ｌ　3850円</p>
+        </div><h3 class="  ">角右衛門　純米吟醸　生酒　超速即詰</h3><p class="  ">原料米：秋田酒こまち</p><p class="  ">精米歩合：55％</p>
+        <details class="same-fold"><summary>変更のない 5 行を表示</summary><p class="  ">日本酒度：+2.5</p><p class="  ">酸度：1.5</p><p class="  ">アミノ酸度：0.9</p><p class="  ">酵母：協会1801号</p><p class="  ">アルコール度：16.5度</p>
+        </details><p class="  ">フレッシュなガス感を最大限残すべく、槽場で搾った直後の純米吟醸酒を即座にビン詰めしています。</p><p class="  ">酒質は優しく華やかさを誇示しない白桃のような香り、穏やかな甘み、新酒由来の程よいビター感といった若々しさの重奏を楽しめます。</p><p class="  ">価格：720ml　2170円</p>
+        <div class="chg" id="p80-2" data-kind="del" data-label="削除" data-snip="角右衛門　純米しぼりたて生　超速即詰（直汲み）">
+          <div class="chg-tags"><span class="tg tg-del">削除</span></div>
+          <h3 class="ln-del  ">角右衛門　純米しぼりたて生　超速即詰（直汲み）</h3>
+          <p class="ln-del  ">原料米：秋田県産ぎんさん</p>
+          <p class="ln-del  ">精米歩合：70％</p>
+          <p class="ln-del  ">日本酒度：+2.0</p>
+          <p class="ln-del  ">酸度：1.6</p>
+          <p class="ln-del  ">アミノ酸度：1.6</p>
+          <p class="ln-del  ">酵母：協会1001号</p>
+          <p class="ln-del  ">アルコール度：16.5度</p>
+          <p class="ln-del  ">醪を搾った直後に超速即詰めし、ピチピチとしたガス感を残したままお届けします。本年産原料米が高温障害のためであろう、非常に硬くて溶けないという過程をたどってます。</p>
+          <p class="ln-del  ">昨年がキレイとすれば本年はしっかり系となっています。和梨を思わせる果実感、適度な酸と余韻はキレがある良い出来です。</p>
+          <p class="ln-del  ">価格：720ml　1650円</p>
+        </div><p class="  ">（完売しました）</p><h3 class="  ">角右衛門　特別純米生原酒　超速即詰ピンクラベル</h3><p class="  ">原料米：秋田県産ぎんさん</p>
+        <details class="same-fold"><summary>変更のない 8 行を表示</summary><p class="  ">精米歩合：55％</p><p class="  ">日本酒度：±0</p><p class="  ">酸度：1.3</p><p class="  ">アミノ酸度：1.2</p><p class="  ">酵母：協会1801号</p><p class="  ">アルコール度：17.0度</p><p class="  ">醪を搾った直後に超速即詰めし、ピチピチとしたガス感を残したままお届けします。本年産原料米が高温障害のためであろう、非常に硬くて溶けないという過程をたどってますが、早目に醪を絞った結果、従来以上に豊潤で旨味満開状態に仕上がっています。やさしいメロン様香りと甘み、飲み込む前に感じる新酒由来の程よいビター感と若々しさの重奏を例年以上にお楽しみいただけます。</p><p class="  ">価格：720ml　1760円</p>
+        </details><p class="  ">（完売）</p><p class="  ">/1.8Ｌ　3520円</p><p class="  ">（完売）</p>
+        <div class="chg" id="p80-3" data-kind="del" data-label="削除" data-snip="角右衛門　金ラベル　特別純米">
+          <div class="chg-tags"><span class="tg tg-del">削除</span></div>
+          <h3 class="ln-del  ">角右衛門　金ラベル　特別純米</h3>
+          <p class="ln-del  ">原料米：美山錦</p>
+          <p class="ln-del  ">精米歩合：60％</p>
+          <p class="ln-del  ">日本酒度：+2.0</p>
+          <p class="ln-del  ">酸度：1.7</p>
+          <p class="ln-del  ">アミノ酸度：0.9</p>
+          <p class="ln-del  ">アルコール度：16.5度</p>
+          <p class="ln-del  ">秋田酵母の特性を生かし、爽やかに広がる香りや甘酸辛苦渋の五味と旨味、コクを併せ持つ味わいを表現しました。冷からぬる燗まで様々な温度帯でお楽しみ頂けます。</p>
+          <p class="ln-del  ">価格：720ml　1540円　/1.8Ｌ　2992円</p>
+          <h3 class="ln-del  ">角右衛門　青ラベル　純米吟醸</h3>
+          <p class="ln-del  ">原料米：五百万石</p>
+          <p class="ln-del  ">精米歩合：55％</p>
+          <p class="ln-del  ">日本酒度：+3.0</p>
+          <p class="ln-del  ">酸度：1.5</p>
+          <p class="ln-del  ">アミノ酸度：1.1</p>
+          <p class="ln-del  ">アルコール度：16.5度</p>
+          <p class="ln-del  ">創業1615年の木村酒造3代目当主「角右衛門」の名をとった限定流通酒。</p>
+          <p class="ln-del  ">IWC 2012（インターナショナル・ワイン・チャレンジ）のSAKE部門で世界一に輝いた実績があります。</p>
+          <p class="ln-del  ">果実を連想させる含み香、雑味少なく軽快でフレッシュな旨味。程よい酸と絶妙な苦みのフィニッシュが食欲を進めます。重ねる杯数と変化する温度帯で様々な表情を見せます。</p>
+          <p class="ln-del  ">価格：720ml　1760円（五百万石）/1.8Ｌ　3520円（一穂積）</p>
+        </div><p class=" li ">HOME</p><p class=" li ">はらだ商店について</p><p class=" li ">お問い合わせ・発注</p>
+        <details class="same-fold"><summary>変更のない 3 行を表示</summary><p class=" li ">イベント</p><p class=" li ">送料</p><p class=" li ">プライバシー・ポリシー</p>
+        </details>
+      </div>
+      
+    </article>
+    
+    <article class="card page">
+      <div class="page-head">
+        <span class="badge b-changed"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>変更</span>
+        <h3 class="page-url"><a href="https://harada-sake.jp/reisen.html" target="_blank" rel="noopener">https://harada-sake.jp/reisen.html</a></h3>
+        
+        <span class="page-stats"><span class="p">＋0</span> / <span class="m">−1</span> / <span class="k-mod">～0</span> 行</span>
+        
+      </div>
+      
+      <div class="paper" role="region" aria-label="変更後のページ（変更箇所つき）" tabindex="0">
+        <details class="same-fold"><summary>変更のない 81 行を表示</summary><p class="  ">醴泉</p><h3 class="  ">日本酒</h3><p class=" li ">上川大雪　緑丘蔵(北海道)</p><p class=" li ">上川大雪　碧雲蔵(北海道)</p><p class=" li ">三千櫻(北海道)</p><p class=" li ">郷宝(北海道)</p><p class=" li ">北の錦(北海道)</p><p class=" li ">二世古(北海道)</p><p class=" li ">福司(北海道)</p><p class=" li ">国士無双(北海道)</p><p class=" li ">北の勝(北海道)</p><p class=" li ">陸奥八仙(青森)</p><p class=" li ">福小町(秋田)</p><p class=" li ">角右衛門(秋田)</p><p class=" li ">出羽桜(山形)</p><p class=" li ">御湖鶴(長野)</p><p class=" li ">久保田(新潟)</p><p class=" li ">越州(新潟)</p><p class=" li ">八海山(新潟)</p><p class=" li ">緑川(新潟)</p><p class=" li ">残草蓬莱/昇龍蓬莱(神奈川)</p><p class=" li ">いづみ橋(神奈川)</p><p class=" li ">志太泉(静岡)</p><p class=" li ">醴泉(岐阜)</p><p class=" li ">澤屋まつもと(京都)</p><p class=" li ">南(高知)</p><h3 class="  ">醴泉　　　　　岐阜県養老郡養老町　　玉泉堂酒蔵</h3><h3 class="  ">醴泉　純吟飛騨誉　初搾り生</h3><p class="  ">原料米：飛騨誉　/精米歩合：55％</p><p class="  ">日本酒度：+2.0</p><p class="  ">酸度：1.6　/アミノ酸度：1.4</p><p class="  ">酵母：熊本9号</p><p class="  ">アルコール度：16度</p><p class="  ">岐阜県産酒造好適酒米「飛騨誉」を使用。大粒で米が割れやすいため原料処理を丁寧に行い粕を多く出す造りのため、柔らかく繊細な味わいに。</p><p class="  ">価格：720ml　1760円</p><p class="  ">価格：1.8L　3520円</p><p class="  ">）</p><h3 class="  ">醴泉　純米吟醸　せせらぎ</h3><p class="  ">原料米：岐阜県産特等　飛騨誉　/精米歩合：55％</p><p class="  ">日本酒度：+2.0</p><p class="  ">酸度：1.3　/アミノ酸度：1.1</p><p class="  ">酵母：金沢9号系酵母</p><p class="  ">アルコール度：13度</p><p class="  ">岐阜県産特等酒造好適酒米「飛騨誉」を55％精白した純米吟醸酒。飛騨誉のほのかな主張と品の良い香り、アルコール13度台による優しい柔らかな味が特徴です。</p><p class="  ">価格：720ml　1595円</p><p class="  ">価格：1.8L　3190円</p><h3 class="  ">醴泉　純米吟醸　山田錦</h3><p class="  ">原料米：兵庫県東条産特A山田錦　/精米歩合：50％</p><p class="  ">日本酒度：+2</p><p class="  ">酸度：1.5</p><p class="  ">酵母：熊本9号</p><p class="  ">アルコール度：15度</p><p class="  ">兵庫県特A地区東条産「山田錦」を50％の精米歩合で醸した純米吟醸酒。 米の旨みを感じつつも全体的に軽い味わいに仕上がっています。やさしい果実の香り、きれいにたなびく味わい。</p><p class="  ">価格：720ml　2475円</p><p class="  ">価格：1.8L　4950円</p><h3 class="  ">醴泉　純米　山田錦</h3><p class="  ">原料米：兵庫県東条産特A山田錦　/精米歩合：60％</p><p class="  ">日本酒度：+2</p><p class="  ">酸度：1.6</p><p class="  ">酵母：熊本9号</p><p class="  ">アルコール度：15度</p><p class="  ">兵庫県特A地区東条産「山田錦」を60％の精米歩合で醸した純米酒。芳醇だが透明感のある味わいとやさしいほのかな香りが調和しています。</p><p class="  ">価格：720ml　1980円</p><p class="  ">価格：1.8L　3960円</p><p class="  ">&gt;</p><h3 class="  ">醴泉　特吟　山田錦</h3><p class="  ">原料米：兵庫県東条産特A山田錦　/精米歩合：50％</p><p class="  ">日本酒度：+5</p><p class="  ">酸度：1.3</p><p class="  ">酵母：熊本9号</p><p class="  ">アルコール度：16度</p><p class="  ">兵庫県特A地区東条産「山田錦」を50％の精米歩合で醸した吟醸酒。山田錦の持つエネルギッシュな旨味と上品な香りと味わいに、辛口のキレという芯が通っています。くみ上げた超軟水と山形9号系の酵母、厳密に管理された丁寧な造りの相乗効果を実感いただけます。</p><p class="  ">価格：720ml　1925円</p><p class="  ">価格：1.8L　3850円</p><p class="  ">（完売しました）</p><h3 class="  ">醴泉正宗　純米大吟醸</h3><p class="  ">原料米：兵庫県東条産特A山田錦　/精米歩合：35％</p><p class="  ">日本酒度：+2.5</p><p class="  ">酸度：1.3</p><p class="  ">酵母：熊本9号</p><p class="  ">アルコール度：16度</p>
+        </details><p class="  ">醴泉シリーズ最高峰の酒であり、全量手洗米、麹蓋による製麹など、こだわりの粋を極めました。上品な香りと綺麗で後味に心地よい余韻を楽しめるお酒です。</p><p class="  ">価格：720ml　6600円</p><p class="  ">価格：1.8L　13200円</p>
+        <div class="chg" id="p89-1" data-kind="del" data-label="削除" data-snip="（完売しました）">
+          <div class="chg-tags"><span class="tg tg-del">削除</span></div>
+          <p class="ln-del  ">（完売しました）</p>
+        </div><h3 class="  ">蘭奢待（らんじゃたい）大吟醸</h3><p class="  ">原料米：兵庫県東条産特A山田錦　/精米歩合：35％</p><p class="  ">日本酒度：+5</p>
+        <details class="same-fold"><summary>変更のない 55 行を表示</summary><p class="  ">酸度：1.3</p><p class="  ">酵母：熊本9号</p><p class="  ">アルコール度：16度</p><p class="  ">兵庫県特A地区東条産「山田錦」を35％の精米歩合で醸した品評会出品の大吟醸酒。「蘭奢待」とは東大寺の正倉院に保管されている国宝の”香木”の名前。清々しくて上品な果実の香り、奥深く余韻ある味わいが見事です。</p><p class="  ">価格：720ml　4950円</p><p class="  ">価格：1.8L　9900円</p><h3 class="  ">醴泉　純米大吟醸</h3><p class="  ">原料米：兵庫県東条産特A山田錦　/精米歩合：43％</p><p class="  ">日本酒度：+1</p><p class="  ">酸度：1.4</p><p class="  ">酵母：熊本9号</p><p class="  ">アルコール度：15度</p><p class="  ">兵庫県特A地区東条産「山田錦」を43％の精米歩合で醸し、1年間の氷温熟成をした純米大吟醸酒。米の旨み、上品な吟醸香、綺麗な味わいの中にも奥深さを感じるお酒です。</p><p class="  ">価格：720ml　3465円</p><p class="  ">（完売）</p><p class="  ">価格：1.8L　6930円</p><p class="  ">（完売しました）</p><h3 class="  ">醴泉　特別本醸</h3><p class="  ">原料米：山田錦　/精米歩合：60％</p><p class="  ">日本酒度：+7.0</p><p class="  ">酸度：1.2　/アミノ酸度：1.0</p><p class="  ">酵母：熊本9号</p><p class="  ">アルコール度：16度</p><p class="  ">酒造好適米「山田錦」を60％まで精米した米を使用。 冷やして飲むと味吟醸となり、お燗して飲むと、しっかりとした味のあるお酒です。</p><p class="  ">価格：720ml　1375円</p><p class="  ">価格：1.8L　2750円</p><h3 class="  ">醴泉　純吟山田錦　ひやおろし</h3><p class="  ">原料米：兵庫県東条産特A山田錦　/精米歩合：50％</p><p class="  ">日本酒度：+2</p><p class="  ">酸度：1.5/　アミノ酸度：1.2</p><p class="  ">酵母：熊本9号</p><p class="  ">アルコール度：16度</p><p class="  ">円熟味をました秋上がりの純米吟醸酒です。</p><p class="  ">高精白の山田錦で醸した透明感のある味わいとほのかな香りとの調和を目指しました。</p><p class="  ">価格：720ml　2200円</p><p class="  ">（完売しました）</p><p class="  ">価格：1.8L　4400円</p><p class="  ">（完売しました）</p><h3 class="  ">醴泉　夏吟醸</h3><p class="  ">原料米：兵庫県東条産特A山田錦　/精米歩合：50％</p><p class="  ">日本酒度：+4</p><p class="  ">酸度：1.4/　アミノ酸度：1.2</p><p class="  ">酵母：山形9号</p><p class="  ">アルコール度：16度</p><p class="  ">新酒のさわやかな夏吟醸酒。軽やか、且つ、涼しげな味わい。</p><p class="  ">価格：720ml　1848円</p><p class="  ">（完売）</p><p class="  ">価格：1.8L　3700円</p><p class="  ">（完売）</p><p class=" li ">HOME</p><p class=" li ">はらだ商店について</p><p class=" li ">お問い合わせ・発注</p><p class=" li ">イベント</p><p class=" li ">送料</p><p class=" li ">プライバシー・ポリシー</p>
+        </details>
+      </div>
+      
+    </article>
+    
+    <article class="card page">
+      <div class="page-head">
+        <span class="badge b-changed"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>変更</span>
+        <h3 class="page-url"><a href="https://harada-sake.jp/fukukomachi.html" target="_blank" rel="noopener">https://harada-sake.jp/fukukomachi.html</a></h3>
+        
+        <span class="page-stats"><span class="p">＋5</span> / <span class="m">−0</span> / <span class="k-mod">～5</span> 行</span>
+        
+      </div>
+      
+      <div class="paper" role="region" aria-label="変更後のページ（変更箇所つき）" tabindex="0">
+        <details class="same-fold"><summary>変更のない 32 行を表示</summary><p class="  ">福小町　木村酒造</p><h3 class="  ">日本酒</h3><p class=" li ">上川大雪　緑丘蔵(北海道)</p><p class=" li ">上川大雪　碧雲蔵(北海道)</p><p class=" li ">三千櫻(北海道)</p><p class=" li ">郷宝(北海道)</p><p class=" li ">北の錦(北海道)</p><p class=" li ">二世古(北海道)</p><p class=" li ">福司(北海道)</p><p class=" li ">国士無双(北海道)</p><p class=" li ">北の勝(北海道)</p><p class=" li ">陸奥八仙(青森)</p><p class=" li ">福小町(秋田)</p><p class=" li ">角右衛門(秋田)</p><p class=" li ">出羽桜(山形)</p><p class=" li ">御湖鶴(長野)</p><p class=" li ">久保田(新潟)</p><p class=" li ">越州(新潟)</p><p class=" li ">八海山(新潟)</p><p class=" li ">緑川(新潟)</p><p class=" li ">残草蓬莱/昇龍蓬莱(神奈川)</p><p class=" li ">いづみ橋(神奈川)</p><p class=" li ">志太泉(静岡)</p><p class=" li ">醴泉(岐阜)</p><p class=" li ">澤屋まつもと(京都)</p><p class=" li ">南(高知)</p><h3 class="  ">福小町　　　　　秋田県湯沢市　　木村酒造</h3><h3 class="  ">福小町　オーディナリー　通</h3><p class="  ">原料米：酒造好適米100％</p><p class="  ">精米歩合：55％</p><p class="  ">日本酒度：+1.5</p><p class="  ">酸度：1.2</p>
+        </details><p class="  ">アルコール度：15度</p><p class="  ">創業410年の記念酒。日常の中で気負わず長く楽しんでいただける定番酒。柔らかで優しい香りに軽快な飲み口、盃が進むとても楽しめる酒質設計となっています。</p><p class="  ">価格：1.8Ｌ　2420円</p>
+        <div class="chg" id="p97-1" data-kind="add" data-label="追加" data-snip="（完売しました）">
+          <div class="chg-tags"><span class="tg tg-add">追加</span></div>
+          <p class="ln-add  ">（完売しました）</p>
+        </div><h3 class="  ">福小町　特別純米雄町仕込み</h3><p class="  ">原料米：備前雄町100％</p><p class="  ">精米歩合：60％</p><p class="  ">日本酒度：+1.5</p><p class="  ">酸度：1.4</p><p class="  ">アルコール度：15.5度</p><p class="  ">酒米のルーツとされ、最も歴史ある高級酒造好適米「備前雄町」と吟醸酵母「協会1801号」を組み合わせ丹念に醸造。その力強い個性的な米の甘み、旨みが華やかな吟醸香と一体となって、より深い味わいを奏でる限定酒です。</p>
+        <div class="chg" id="p97-2" data-kind="mod" data-label="変更" data-snip="価格：720ml　1705円">
+          <div class="chg-tags"><span class="tg tg-mod">変更</span></div>
+          <p class="ln-mod  ">価格：720ml　1705円<del>　/1.8Ｌ　3740円</del></p>
+          <p class="ln-add  ">（完売）</p>
+          <p class="ln-add  ">/1.8Ｌ　3740円</p>
+        </div><p class="  ">（完売）</p><h3 class="  ">福小町　辛口純米</h3><p class="  ">原料米：秋田県産米</p><p class="  ">精米歩合：70％</p><p class="  ">日本酒度：+8.0</p><p class="  ">アルコール度：15.5度</p><p class="  ">軽やかな果実香と旨味がしっかりとまとまった超辛口の純米酒。冷やでキリッと、燗にしてもスッと身体にしみわたる。四季を通じて、軽快な飲み口を愉しめます。余計な甘みを感じさせず、合わせる料理を選ばない。何度口に運んでも、そのたびに鮮烈な印象を残していきます。</p>
+        <div class="chg" id="p97-3" data-kind="mod" data-label="変更" data-snip="価格：720ml 　1518円">
+          <div class="chg-tags"><span class="tg tg-mod">変更</span></div>
+          <p class="ln-mod  ">価格：720ml 　<del>1320</del><ins>1518</ins>円</p>
+          <p class="ln-add  ">（完売）</p>
+          <p class="ln-mod  ">/1.8Ｌ　<del>2530</del><ins>3080</ins>円</p>
+        </div><h3 class="  ">福小町　純米吟醸</h3><p class="  ">原料米：酒造好適米</p><p class="  ">精米歩合：55％</p><p class="  ">日本酒度：+2.5</p><p class="  ">アルコール度：15.5度</p><p class="  ">麹旨味と酸味が絶妙に調和。毎日でも飽きのこない、親しみやすい味わいです。飲み口は軽く、しかし香りは高く、うまみは深く。ふくらみを持たせながらも、余計なクセは一切感じさせない。どんな料理にも合わせやすく、日々の定番として長く付き合いたい酒です。</p>
+        <div class="chg" id="p97-4" data-kind="mod" data-label="変更" data-snip="価格：720ml 　1980円">
+          <div class="chg-tags"><span class="tg tg-mod">変更</span></div>
+          <p class="ln-mod  ">価格：720ml 　<del>1815</del><ins>1980</ins>円</p>
+          <p class="ln-add  ">（完売）</p>
+          <p class="ln-mod  ">/1.8Ｌ　<del>3630</del><ins>3850</ins>円</p>
+        </div><p class="  ">（完売）</p><h3 class="  ">福小町　純米吟醸　無圧汲み出し</h3><p class="  ">原料米：秋田県産美山錦</p>
+        <details class="same-fold"><summary>変更のない 36 行を表示</summary><p class="  ">精米歩合：55％</p><p class="  ">日本酒度：+3.0</p><p class="  ">アルコール度：16.5度</p><p class="  ">極寒仕込みの純米吟醸造りのもろみを 、搾り機で加圧する前に滴り落ちてくる希少な部分のみを特別に瓶詰めした蔵元だわりの逸品。1回のビン火入れです。</p><p class="  ">価格：720ml 1540円</p><p class="  ">（完売）</p><h3 class="  ">福小町　純米吟醸　新酒生</h3><p class="  ">原料米：秋田県産米</p><p class="  ">精米歩合：55％</p><p class="  ">日本酒度：+1.5</p><p class="  ">アルコール度：16.5度</p><p class="  ">定番酒「福小町 純米吟醸」の新酒生酒を限定出荷。良質な酒造好適米を丹念に醸し、香り豊かで滑らかなのど越し、奥深い味わい。定番とはひと味違った、火入れ前のフレッシュ・フルーティーなしぼりたての生酒をご堪能頂けます。</p><p class="  ">価格：720ml 1650円</p><p class="  ">（完売）</p><p class="  ">/1.8Ｌ　3300円</p><p class="  ">（完売）</p><h3 class="  ">福小町　特別純米　しぼりたて</h3><p class="  ">原料米：秋田県産米100％</p><p class="  ">精米歩合：60％</p><p class="  ">酵母：協会1001号</p><p class="  ">日本酒度：±0前後</p><p class="  ">酸度：1.4～1.5</p><p class="  ">アルコール度：16.5度</p><p class="  ">良質な秋田県産の新米を使用し、その優しい甘みを存分に引き出すよう</p><p class="  ">に丁寧な寒仕込みに徹し造り上げました。しぼりたてのフレッシュ感、</p><p class="  ">程よい酸味と旨味の調和をお楽しみください。</p><p class="  ">価格：720ml　1650円</p><p class="  ">（完売）</p><p class="  ">/1.8Ｌ　3410円</p><p class="  ">（完売）</p><p class=" li ">HOME</p><p class=" li ">はらだ商店について</p><p class=" li ">お問い合わせ・発注</p><p class=" li ">イベント</p><p class=" li ">送料</p><p class=" li ">プライバシー・ポリシー</p>
+        </details>
+      </div>
+      
+    </article>
+    
+    <article class="card page">
+      <div class="page-head">
+        <span class="badge b-changed"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>変更</span>
+        <h3 class="page-url"><a href="https://harada-sake.jp/NoellaMorantin.html" target="_blank" rel="noopener">https://harada-sake.jp/NoellaMorantin.html</a></h3>
+        
+        <span class="page-stats"><span class="p">＋10</span> / <span class="m">−9</span> / <span class="k-mod">～0</span> 行</span>
+        
+      </div>
+      
+      <div class="paper" role="region" aria-label="変更後のページ（変更箇所つき）" tabindex="0">
+        <details class="same-fold"><summary>変更のない 22 行を表示</summary><p class="  ">ノエラ・モランタン</p><p class="  b">はらだ商店ご利用方法</p><p class=" li ">原田商店について</p><p class=" li ">お問い合わせ・ご注文方法</p><p class=" li ">送料</p><p class=" li ">プライバシー・ポリシー</p><p class=" li ">イベント</p><h3 class="  ">ノエラ・モランタン　　　Noella Morantin</h3><p class="  ">ノエラ・モランタンは2000年マーケティングの仕事から突然ワインの世界に転職。</p><p class="  ">ミュスカデのワイン学校で学びながらルネ・モス、マルク・ペノー、フィリップ・パカレで研修する。2004年ドメーヌ・ボワルキャで責任者として4年間働き、2008年自らのドメーヌを立ち上げる。</p><p class="  ">2011年、新たにボワルキャの畑を3.8ha取得し更なる品質の向上をはかる。</p><p class="  ">産地：フランス＞ロワール＞プイエ</p><p class="  ">ＡＯＣ：トゥーレーヌ</p><p class="  ">畑総面積：7.8ha</p><p class="  ">農法：ビオロジック</p><p class="  ">収穫方法：100％手摘み、畑で選果</p><h3 class="  ">シェ・シャルル　ソーヴィニヨン　2024（白）</h3><p class="  ">ワイン名は昔の畑所有者の名前（シャルル・ブシュ氏）。</p><p class="  ">ノエラが白の造り手としての評価を世界的に上げたワインがこのシェ・シャルル、白のフラッグシップです。</p><p class="  ">ワインは、ピュアなエキスに凝縮した旨味がきれいに溶け込み、アルコール度数 12.25％とは思えないほど緻密で、塩気を帯びたミネラルがしっかりと詰まった上品な味わいに仕上がっている。</p><p class="  ">2024年は収量が少ないうえ日照にも恵まれないオフ・ヴィンテージだったものの、ブドウの完熟を根気強く待ったことで、最終的にミネラルが明確に感じられるフィネスあるワインに整ったとのこと。</p><p class="  ">熟成による魅力も十分に期待できるが、むしろ全てのバランスが整った今がまさに飲み頃と言える一本です。</p>
+        </details><p class="  ">自然酵母で8か月発酵、古樽で24ヶ月熟成</p><p class="  ">葡萄品種：ソーヴィニヨンブラン（樹齢37年～46年）</p><p class="  ">price：6130円　/750ml</p>
+        <div class="chg" id="p117-1" data-kind="add" data-label="追加" data-snip="テール・ブランシェシュ　シャルドネ　2023（白">
+          <div class="chg-tags"><span class="tg tg-add">追加</span></div>
+          <h3 class="ln-add  ">テール・ブランシェシュ　シャルドネ　2023（白）</h3>
+          <p class="ln-add  ">2014年のラストヴィンテージから9年ぶりに復活したテール・ブランシュ。</p>
+          <p class="ln-add  ">2014年までは、旧クロ・ロッシュ・ブランシュが所有していたシャルドネをノエラが引き継ぎ、同ドメーヌのキュヴェ名を受け継いでリリースしていた。</p>
+          <p class="ln-add  ">ブドウはノエラの自社畑で、かつてのドメーヌ・ボワルカが2009年、2014年に植樹した100%シャルドネのファーストリリース。</p>
+          <p class="ln-add  ">ワインは、若木のシャルドネとは思えない洗練されたミネラルと気品ある奥深さがあり、13％に達するアルコール度数を感じさせないフィネスを備えた上品なワインに仕上がっている。</p>
+          <p class="ln-add  ">とりわけ、鉱石を思わせるフレーバーとタイトな味わいは圧巻で、畑の持つ高いポテンシャルがみごとに表現されている。</p>
+          <p class="ln-add  ">自然酵母で1か月発酵、古樽で12ヶ月熟成</p>
+          <p class="ln-add  ">葡萄品種：シャルドネ（樹齢9年～14年）</p>
+          <p class="ln-add  ">アルコール：12.9％</p>
+          <p class="ln-add  ">price：5660円　/750ml</p>
+        </div><h3 class="  ">レ・ピショー　ソーヴィニヨン　2021（白）</h3><p class="  ">2021年は、春の遅霜により収量が激減した大変厳しい年だった。レ・ピショーと格上のキュヴェシェ・シャル ルは最初別々に仕込んでいたが、それぞれ単体でリリースするには数量が心もとなかったため、瓶詰の1ヶ月前に両方のキュヴェをアッサンブラージュした。</p><p class="  ">出来上がったワインは、日照量の少ない中でしっかりとフェノールの熟成を待ったおかげもあり、スレンダーながらも旨味がぎっしりと詰まった味わいに仕上がっている。</p><p class="  ">レ・ピショ ーのソーヴィニヨンらしいグラッシーなハーブと潮の風味、そしてシェ・シャルルの全体を下支えする重心の低い酸が加わり、複雑で隙のない上品な薄ウマワインにまとまっている。</p><p class="  ">葡萄品種：ソーヴィニヨンブラン（樹齢19年～43年）</p><p class="  ">price：4060円　/750ml</p>
+        <div class="chg" id="p117-2" data-kind="del" data-label="削除" data-snip="（完売）">
+          <div class="chg-tags"><span class="tg tg-del">削除</span></div>
+          <p class="ln-del  ">（完売）</p>
+          <h3 class="ln-del  ">ステラ・マリス　ソーヴィニヨン　2019（白）</h3>
+          <p class="ln-del  ">2019年は収量も取れ、ブドウもしっかりと熟した当たり年。ワインは、とてもフルーティーでまるで白桃のエキスだけを抽出したような透明な優しさがあり、後からジワっと上がる塩気のあるミネラルが何とも心地よい。</p>
+          <p class="ln-del  ">酸がしっかりとあるおかげか、繊細さと上品さを味わいに感じる、とてもコストパフォーマンスの高い魅力的なワインだ。</p>
+          <p class="ln-del  ">黄リンゴや白桃などの黄色い果実やハーブなどのグラッシーな香り。ピュアかつフルーティーでまったりと横に広がる優しいエキスのボリュームがあり、塩気のあるダシのように繊細な旨味と滋味深いミネラルがきれいに溶</p>
+          <p class="ln-del  ">け込む。</p>
+          <p class="ln-del  ">自然酵母で9か月発酵、ファイバータンクで14か月熟成。</p>
+          <p class="ln-del  ">葡萄品種：ソーヴィニヨンブラン（樹齢41年平均）</p>
+          <p class="ln-del  ">price：3390円　/750ml</p>
+        </div><p class="  ">（完売）</p><h3 class="  ">モン・シェール　ガメイ　2020（赤）</h3><p class="  ">2020年はブドウが早熟の年。夏が暑く、日照りにより途中からブドウの成熟にブレーキがかかったが、白同様に赤も酸味を残すために敢えて早めに収穫を行っている。</p>
+        <details class="same-fold"><summary>変更のない 14 行を表示</summary><p class="  ">コクのある果実味が染み入るようにまろやかで、キュートな酸が味わいに清涼感を与える。グリオットなど酸味のあるのチェリーの香りに、シソや大葉などのベジタブルな香りが重なる。ワインはフレッシュかつみずみずしい果実のコクが染み入るように柔らかく、キュートな酸、鉱物的なミネラル、繊細なタンニンがきれ</p><p class="  ">いに溶け込む。</p><p class="  ">ステンレスタンクで16日間マセラシオン、発酵は自然酵母で3か月、ステンレスタンクで9か月熟成。</p><p class="  ">葡萄品種：ガメイ（樹齢46年）</p><p class="  ">price：3930円　/750ml</p><p class="  ">（完売）</p><p class=" li ">HOME</p><p class=" li ">フェイスブック</p><p class=" li ">はらだ商店について</p><p class=" li ">インスタグラム</p><p class=" li ">お問い合わせ・発注</p><p class=" li ">イベント</p><p class=" li ">送料</p><p class=" li ">プライバシー・ポリシー</p>
+        </details>
+      </div>
+      
+    </article>
+    
+  </div>
+
+  
+  <aside class="side" aria-label="変更箇所の一覧">
+    <div class="side-in">
+      <div class="side-h">変更箇所 11 件</div>
+      <button type="button" class="jl" data-goto="p25-1"><span class="k-add">＋ 追加</span><span class="sn">（完売しました）</span></button>
+      <button type="button" class="jl" data-goto="p80-1"><span class="k-add">＋ 追加</span><span class="sn">角右衛門　純米しぼりたて生　超速即詰（直汲み）</span></button>
+      <button type="button" class="jl" data-goto="p80-2"><span class="k-del">－ 削除</span><span class="sn">角右衛門　純米しぼりたて生　超速即詰（直汲み）</span></button>
+      <button type="button" class="jl" data-goto="p80-3"><span class="k-del">－ 削除</span><span class="sn">角右衛門　金ラベル　特別純米</span></button>
+      <button type="button" class="jl" data-goto="p89-1"><span class="k-del">－ 削除</span><span class="sn">（完売しました）</span></button>
+      <button type="button" class="jl" data-goto="p97-1"><span class="k-add">＋ 追加</span><span class="sn">（完売しました）</span></button>
+      <button type="button" class="jl" data-goto="p97-2"><span class="k-mod">～ 変更</span><span class="sn">価格：720ml　1705円</span></button>
+      <button type="button" class="jl" data-goto="p97-3"><span class="k-mod">～ 変更</span><span class="sn">価格：720ml 　1518円</span></button>
+      <button type="button" class="jl" data-goto="p97-4"><span class="k-mod">～ 変更</span><span class="sn">価格：720ml 　1980円</span></button>
+      <button type="button" class="jl" data-goto="p117-1"><span class="k-add">＋ 追加</span><span class="sn">テール・ブランシェシュ　シャルドネ　2023（白</span></button>
+      <button type="button" class="jl" data-goto="p117-2"><span class="k-del">－ 削除</span><span class="sn">（完売）</span></button>
+    </div>
+  </aside>
+  
+</section>
+
+<div class="jump" role="group" aria-label="変更箇所へ移動">
+  <button type="button" class="nv" id="jump-prev" aria-label="前の変更へ">◀</button>
+  <div class="mid" aria-live="polite"><b id="jump-pos">1 / 11</b><span id="jump-label"></span></div>
+  <button type="button" class="nv" id="jump-next" aria-label="次の変更へ">▶</button>
+</div>
+
+
+
+
+
+
+<section aria-label="変更なしのページ">
+  <details class="card fold">
+    <summary>
+      <span class="fold-title"><span class="badge b-ok"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>変更なし</span><span class="fold-note">167件のURLを表示</span></span>
+      <svg class="chev" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+    </summary>
+    <div class="urls">
+      <div>https://harada-sake.jp/j%20wine.html</div>
+      <div>https://harada-sake.jp/yamadado.html</div>
+      <div>https://harada-sake.jp/nobori.html</div>
+      <div>https://harada-sake.jp/ichi.html</div>
+      <div>https://harada-sake.jp/atsushi.html</div>
+      <div>https://harada-sake.jp/shigei.html</div>
+      <div>https://harada-sake.jp/tonoto.html</div>
+      <div>https://harada-sake.jp/soleil.html</div>
+      <div>https://harada-sake.jp/bless.html</div>
+      <div>https://harada-sake.jp/towa.html</div>
+      <div>https://harada-sake.jp/coco.html</div>
+      <div>https://harada-sake.jp/takahiko.html</div>
+      <div>https://harada-sake.jp/due punti.html</div>
+      <div>https://harada-sake.jp/uramoto.html</div>
+      <div>https://harada-sake.jp/tokapuchi.html</div>
+      <div>https://harada-sake.jp/misono.html</div>
+      <div>https://harada-sake.jp/hatano.html</div>
+      <div>https://harada-sake.jp/turuyama.html</div>
+      <div>https://harada-sake.jp/sake.html</div>
+      <div>https://harada-sake.jp/hasegawa.html</div>
+      <div>https://harada-sake.jp/index.html</div>
+      <div>https://harada-sake.jp/contact.html</div>
+      <div>https://harada-sake.jp/terre de ciel.html</div>
+      <div>https://harada-sake.jp/shinga.html</div>
+      <div>https://harada-sake.jp/yamazaki.html</div>
+      <div>https://harada-sake.jp/sapporo.html</div>
+      <div>https://harada-sake.jp/north creek farm.html</div>
+      <div>https://harada-sake.jp/mongaku.html</div>
+      <div>https://harada-sake.jp/natural wine.html</div>
+      <div>https://harada-sake.jp/yukikawa.html</div>
+      <div>https://harada-sake.jp/chiba.html</div>
+      <div>https://harada-sake.jp/furano.html</div>
+      <div>https://harada-sake.jp/event.html</div>
+      <div>https://harada-sake.jp/yoka.html</div>
+      <div>https://harada-sake.jp/harbiose.html</div>
+      <div>https://harada-sake.jp/hokkaido.html</div>
+      <div>https://harada-sake.jp/hide.html</div>
+      <div>https://harada-sake.jp/marumegane.html</div>
+      <div>https://harada-sake.jp/rubai.html</div>
+      <div>https://harada-sake.jp/mizuki nakai.html</div>
+      <div>https://harada-sake.jp/ito.html</div>
+      <div>https://harada-sake.jp/lowbrow craft.html</div>
+      <div>https://harada-sake.jp/miyamoto.html</div>
+      <div>https://harada-sake.jp/housui.html</div>
+      <div>https://harada-sake.jp/raison.html</div>
+      <div>https://harada-sake.jp/YMW.html</div>
+      <div>https://harada-sake.jp/10R.html</div>
+      <div>https://harada-sake.jp/postage.html</div>
+      <div>https://harada-sake.jp/lan seqqua.html</div>
+      <div>https://harada-sake.jp/ponkotu.html</div>
+      <div>https://harada-sake.jp/privacy policy.html</div>
+      <div>https://harada-sake.jp/ferme 36.html</div>
+      <div>https://harada-sake.jp/tokachi.html</div>
+      <div>https://harada-sake.jp/torocco.html</div>
+      <div>https://harada-sake.jp/tomapu.html</div>
+      <div>https://harada-sake.jp/hamada.html</div>
+      <div>https://harada-sake.jp/fujino.html</div>
+      <div>https://harada-sake.jp/oyamada.html</div>
+      <div>https://harada-sake.jp/arimax.html</div>
+      <div>https://harada-sake.jp/kondo.html</div>
+      <div>https://harada-sake.jp/j wine.html</div>
+      <div>https://harada-sake.jp/natural wine 2.html</div>
+      <div>https://harada-sake.jp/hase.html</div>
+      <div>https://harada-sake.jp/company.html</div>
+      <div>https://harada-sake.jp/chitose.html</div>
+      <div>https://harada-sake.jp/hitomi.html</div>
+      <div>https://harada-sake.jp/montille.html</div>
+      <div>https://harada-sake.jp/aizawa.html</div>
+      <div>https://harada-sake.jp/takizawa.html</div>
+      <div>https://harada-sake.jp/syoucyu.html</div>
+      <div>https://harada-sake.jp/nikisangyo.html</div>
+      <div>https://harada-sake.jp/izutu.html</div>
+      <div>https://harada-sake.jp/choco true farm.html</div>
+      <div>https://harada-sake.jp/kyoeido.html</div>
+      <div>https://harada-sake.jp/ebeotu.html</div>
+      <div>https://harada-sake.jp/maro wines.html</div>
+      <div>https://harada-sake.jp/yui.html</div>
+      <div>https://harada-sake.jp/inisye.html</div>
+      <div>https://harada-sake.jp/tada.html</div>
+      <div>https://harada-sake.jp/fukutsukasa.html</div>
+      <div>https://harada-sake.jp/shidaizumi.html</div>
+      <div>https://harada-sake.jp/matumoto.html</div>
+      <div>https://harada-sake.jp/kitanonishiki.html</div>
+      <div>https://harada-sake.jp/niseko.html</div>
+      <div>https://harada-sake.jp/hassen.html</div>
+      <div>https://harada-sake.jp/kubota.html</div>
+      <div>https://harada-sake.jp/dewazakura.html</div>
+      <div>https://harada-sake.jp/takasago.html</div>
+      <div>https://harada-sake.jp/kamikawa hekiun.html</div>
+      <div>https://harada-sake.jp/kamikawa ryokukyu.html</div>
+      <div>https://harada-sake.jp/hakkaizan.html</div>
+      <div>https://harada-sake.jp/gohhou.html</div>
+      <div>https://harada-sake.jp/minami.html</div>
+      <div>https://harada-sake.jp/kitanokatu.html</div>
+      <div>https://harada-sake.jp/michizakura.html</div>
+      <div>https://harada-sake.jp/midorikawa.html</div>
+      <div>https://harada-sake.jp/mikoturu.html</div>
+      <div>https://harada-sake.jp/essyu.html</div>
+      <div>https://harada-sake.jp/LaBohemu.html</div>
+      <div>https://harada-sake.jp/No Control.html</div>
+      <div>https://harada-sake.jp/Descrambe.html</div>
+      <div>https://harada-sake.jp/MarcelDeiss.html</div>
+      <div>https://harada-sake.jp/Julien Pineau.html</div>
+      <div>https://harada-sake.jp/Elisabeth.html</div>
+      <div>https://harada-sake.jp/JeanFoillard.html</div>
+      <div>https://harada-sake.jp/KarimVIONNET.html</div>
+      <div>https://harada-sake.jp/Les Cepheides.html</div>
+      <div>https://harada-sake.jp/Deux Terres.html</div>
+      <div>https://harada-sake.jp/KevinDescombes.html</div>
+      <div>https://harada-sake.jp/RolandSchmitt.html</div>
+      <div>https://harada-sake.jp/Ruca.html</div>
+      <div>https://harada-sake.jp/Fort Manel.html</div>
+      <div>https://harada-sake.jp/Briseau.html</div>
+      <div>https://harada-sake.jp/Bruno Duchene.html</div>
+      <div>https://harada-sake.jp/Mai et Kenji.html</div>
+      <div>https://harada-sake.jp/Cossard.html</div>
+      <div>https://harada-sake.jp/Matthieu Dumarcher.html</div>
+      <div>https://harada-sake.jp/Le Clos du Tue-Boeuf.html</div>
+      <div>https://harada-sake.jp/JMDreyer.html</div>
+      <div>https://harada-sake.jp/Adrien DACQUIN.html</div>
+      <div>https://harada-sake.jp/Bornard.html</div>
+      <div>https://harada-sake.jp/Sonnette.html</div>
+      <div>https://harada-sake.jp/Romain Henin.html</div>
+      <div>https://harada-sake.jp/Cyril Alonso.html</div>
+      <div>https://harada-sake.jp/Ginglinger.html</div>
+      <div>https://harada-sake.jp/Gimios.html</div>
+      <div>https://harada-sake.jp/Reynald Heaule.html</div>
+      <div>https://harada-sake.jp/Binner.html</div>
+      <div>https://harada-sake.jp/AlexFoillard.html</div>
+      <div>https://harada-sake.jp/Mosse.html</div>
+      <div>https://harada-sake.jp/Chahut et Prodiges.html</div>
+      <div>https://harada-sake.jp/Catherine Riss.html</div>
+      <div>https://harada-sake.jp/MarcTempe.html</div>
+      <div>https://harada-sake.jp/Lou Dumont.html</div>
+      <div>https://harada-sake.jp/LaurentSaillard.html</div>
+      <div>https://harada-sake.jp/Bonhomme.html</div>
+      <div>https://harada-sake.jp/Engel.html</div>
+      <div>https://harada-sake.jp/LeMasD&#39;Agalis.html</div>
+      <div>https://harada-sake.jp/FondCypres.html</div>
+      <div>https://harada-sake.jp/Tutti Frutti Ananas.html</div>
+      <div>https://harada-sake.jp/JulienMeyer.html</div>
+      <div>https://harada-sake.jp/SebastienRiffault.html</div>
+      <div>https://harada-sake.jp/Il Moralizzatore.html</div>
+      <div>https://harada-sake.jp/WeingutWeigand.html</div>
+      <div>https://harada-sake.jp/Andrea Cervini.html</div>
+      <div>https://harada-sake.jp/Piri Wein.html</div>
+      <div>https://harada-sake.jp/La Biancara.html</div>
+      <div>https://harada-sake.jp/Sato.html</div>
+      <div>https://harada-sake.jp/BK.html</div>
+      <div>https://harada-sake.jp/Dexheimer.html</div>
+      <div>https://harada-sake.jp/Cantina Giardino.html</div>
+      <div>https://harada-sake.jp/Daniele Portinari.html</div>
+      <div>https://harada-sake.jp/Trinchero.html</div>
+      <div>https://harada-sake.jp/JudithBeck.html</div>
+      <div>https://harada-sake.jp/Delinquente.html</div>
+      <div>https://harada-sake.jp/La Calabretta.html</div>
+      <div>https://harada-sake.jp/Muni.html</div>
+      <div>https://harada-sake.jp/Giuaani.html</div>
+      <div>https://harada-sake.jp/Liquid RR.html</div>
+      <div>https://harada-sake.jp/AmosBaneres.html</div>
+      <div>https://harada-sake.jp/L&#39;Acino.html</div>
+      <div>https://harada-sake.jp/QuasarWines.html</div>
+      <div>https://harada-sake.jp/tominohouzan.html</div>
+      <div>https://harada-sake.jp/hozan jousen.html</div>
+      <div>https://harada-sake.jp/mitake.html</div>
+      <div>https://harada-sake.jp/banryoku.html</div>
+      <div>https://harada-sake.jp/gin no mizu.html</div>
+    </div>
+  </details>
+</section>
+
+
+</main>
+<script>
+(function () {
+  var btns = document.querySelectorAll('[data-set-theme]');
+  function sync() {
+    var t = document.documentElement.getAttribute('data-theme');
+    btns.forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-set-theme') === t));
+    });
+  }
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () { window.wcmSetTheme(b.getAttribute('data-set-theme')); });
+  });
+  new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  sync();
+})();
+</script>
+
+<script>
+(function () {
+  var groups = Array.prototype.slice.call(document.querySelectorAll('.chg'));
+  var i = 0, posEl = document.getElementById('jump-pos'), labEl = document.getElementById('jump-label');
+  var MARK = { add: '＋', del: '－', mod: '～' };
+  function show(n, scroll) {
+    if (!groups.length) return;
+    i = (n + groups.length) % groups.length;
+    groups.forEach(function (g) { g.classList.remove('cur'); });
+    var g = groups[i];
+    g.classList.add('cur');
+    var d = g.closest('details'); if (d) d.open = true;
+    if (posEl) posEl.textContent = (i + 1) + ' / ' + groups.length;
+    if (labEl) labEl.textContent = (MARK[g.dataset.kind] || '') + ' ' + g.dataset.label + '　' + g.dataset.snip;
+    if (scroll) g.scrollIntoView({ block: g.offsetHeight > window.innerHeight * 0.6 ? 'start' : 'center', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }
+  var prev = document.getElementById('jump-prev'), next = document.getElementById('jump-next');
+  if (prev) prev.addEventListener('click', function () { show(i - 1, true); });
+  if (next) next.addEventListener('click', function () { show(i + 1, true); });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-goto]'), function (b) {
+    b.addEventListener('click', function () {
+      var idx = groups.indexOf(document.getElementById(b.getAttribute('data-goto')));
+      if (idx >= 0) show(idx, true);
+    });
+  });
+  var tgl = document.getElementById('toggle-same');
+  if (tgl) tgl.addEventListener('click', function () {
+    var open = tgl.getAttribute('aria-pressed') !== 'true';
+    tgl.setAttribute('aria-pressed', String(open));
+    tgl.textContent = open ? '変更のない部分を折りたたむ' : '変更のない部分もすべて表示';
+    Array.prototype.forEach.call(document.querySelectorAll('.same-fold'), function (d) { d.open = open; });
+  });
+  if (groups.length) show(0, false);
+  if (groups.length) groups[0].classList.remove('cur');
+})();
+</script>
+
+</body>
+</html>
